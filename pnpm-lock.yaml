@@ -1196,6 +1196,12 @@ importers:
 
   beam-ux-canvas:
     devDependencies:
+      '@testing-library/dom':
+        specifier: ^10.4.1
+        version: 10.4.1
+      '@testing-library/react':
+        specifier: ^16.1.0
+        version: 16.3.2(@testing-library/dom@10.4.1)(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       '@types/node':
         specifier: 22.20.1
         version: 22.20.1
@@ -1205,9 +1211,15 @@ importers:
       '@types/three':
         specifier: ^0.185.1
         version: 0.185.4
+      jsdom:
+        specifier: ^25.0.1
+        version: 25.0.1
       react:
         specifier: ^19.2.0
         version: 19.2.7
+      react-dom:
+        specifier: ^19.2.0
+        version: 19.2.7(react@19.2.7)
       three:
         specifier: ^0.185.1
         version: 0.185.1
