@@ -1,6 +1,6 @@
 {
     "name": "@splicewire/beam-notifications",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "description": "The notifications-domain beam surfaces (attention-surfaces 11; decision 02). Mirrors the PHP splicewire/laravel-beam-notifications package by domain. Ships the bell: one popover whose 'Recent' section lists the reader's newest stored notifications, with an optional 'Needs you' slot and count a host fills (tower-ux fills it with Review). It renders inside the host realm's Frame kit (no provider of its own) and reads the `notifications` resource's list and summary, and runs its declared mark-read actions, through that kit's transport.",
     "license": "MIT",
     "type": "module",
@@ -53,7 +53,7 @@
     "peerDependencies": {
         "@schemastud/frame": "*",
         "@schemastud/messages": "^0.1.0 || ^0.2.0",
-        "@schemastud/ui": "^0.1.2 || ^0.2.0 || ^0.3.0",
+        "@schemastud/ui": "^0.1.2 || ^0.2.0 || ^0.3.0 || ^0.4.0",
         "@tanstack/react-query": ">=5",
         "lucide-react": ">=0.400.0",
         "react": ">=18"
