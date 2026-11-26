@@ -1,6 +1,6 @@
 {
     "name": "@splicewire/beam-ingest",
-    "version": "0.1.0",
+    "version": "0.2.4",
     "description": "Portable progress for accepted ingest runs, typed from the generated IngestRunData projection.",
     "license": "MIT",
     "type": "module",
@@ -48,7 +48,7 @@
         "@splicewire/_resources": "git+https://github.com/splicewire/_resources.git#33be024a9c5386f0a18bd8f928cc092485a12346"
     },
     "peerDependencies": {
-        "@schemastud/messages": "^0.1.0",
+        "@schemastud/messages": "^0.1.0 || ^0.2.0",
         "@schemastud/ui": "*",
         "@tanstack/react-query": ">=5",
         "react": ">=18"
