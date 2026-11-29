@@ -205,4 +205,15 @@ describe('isolated intake section', () => {
         await screen.findByLabelText('Name');
         expect(screen.getAllByText(String(populatedSection.schema.title))).toHaveLength(1);
     });
+
+    it('titles an untitled section by its humanized key, never the raw key (APP-09b)', () => {
+        const { title: _title, ...untitled } = populatedSection.schema;
+        mount({ client: { submit: vi.fn(async () => receipt) }, renderForm }, {
+            ...populatedSection,
+            key: 'billing_contact_id',
+            schema: untitled,
+        });
+        expect(screen.getByText('Billing contact')).toBeTruthy();
+        expect(screen.queryByText('billing_contact_id')).toBeNull();
+    });
 });
