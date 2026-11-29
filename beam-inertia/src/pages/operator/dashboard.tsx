@@ -35,7 +35,7 @@ export default function OperatorDashboard({ staff, stats, surfaces }: Props) {
     return (
         <div className="mx-auto max-w-4xl px-6 py-10">
             <Head title={m.t('splicewire-beam-inertia::messages.surfaces_operator')} />
-            <h1 className="font-serif text-3xl font-semibold">{m.t('splicewire-beam-inertia::messages.surfaces_operator')}</h1>
+            <h1 className="text-3xl font-semibold tracking-tight">{m.t('splicewire-beam-inertia::messages.surfaces_operator')}</h1>
             <p className="mt-1 text-sm text-muted-foreground">
                 {m.t('splicewire-beam-inertia::messages.surfaces_signed_in', { name: s.name, email: s.email })}
             </p>
