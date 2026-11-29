@@ -1,6 +1,6 @@
 {
     "name": "@splicewire/beam-docs",
-    "version": "0.2.2",
+    "version": "0.6.9",
     "description": "Optional Beam documentation, Scalar API reference and release publication controls.",
     "license": "MIT",
     "type": "module",
@@ -56,7 +56,7 @@
         "@rjsf/utils": ">=6",
         "@schemastud/combobox": "*",
         "@schemastud/frame": "*",
-        "@schemastud/messages": "^0.1.0",
+        "@schemastud/messages": "^0.1.0 || ^0.2.0",
         "@schemastud/nav": "*",
         "@schemastud/seam": "*",
         "@splicewire/beam-mdx": "*",
