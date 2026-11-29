@@ -57,8 +57,9 @@ export const OPERATOR_DESK_CSS = `
 .op-taskbar button.focused{color:var(--op-fg, var(--beam-ink, #dcede8));background:rgba(255,255,255,.12)}
 .op-taskbar button.minned .glyph{opacity:.55}
 .op-taskbar .glyph{width:9px;height:9px;border-radius:30%;flex:none}
-.op-orb{position:absolute;right:16px;bottom:16px;display:flex;align-items:center;gap:9px;padding:9px 15px;border-radius:13px;border:1px solid rgba(255,255,255,.1);background:color-mix(in srgb, var(--op-surface-raised, var(--beam-paper-raised, #0e1b18)) 94%, transparent);backdrop-filter:blur(14px);color:var(--op-fg, var(--beam-ink, #dcede8));cursor:pointer;font-family:var(--op-font-mono, ui-monospace, monospace);font-size:11px;letter-spacing:.14em;text-transform:uppercase;box-shadow:0 18px 55px -14px rgba(0,0,0,.6)}
+.op-orb{position:absolute;right:0;bottom:16px;display:flex;align-items:center;gap:0;padding:6px 6px 6px 5px;border-radius:13px 0 0 13px;border:1px solid rgba(255,255,255,.1);border-right:0;background:color-mix(in srgb, var(--op-surface-raised, var(--beam-paper-raised, #0e1b18)) 94%, transparent);backdrop-filter:blur(14px);color:var(--op-fg, var(--beam-ink, #dcede8));cursor:pointer;font-family:var(--op-font-mono, ui-monospace, monospace);font-size:0;letter-spacing:.14em;text-transform:uppercase;box-shadow:0 18px 55px -14px rgba(0,0,0,.6)}
 .op-orb:hover{border-color:var(--op-edge, var(--beam-line, #1b2e2a))}
+.op-orb:focus-visible{outline:2px solid var(--op-accent, var(--beam-accent, #00b3c8));outline-offset:-3px}
 .op-orb.is-open{border-color:var(--op-accent, var(--beam-accent, #00b3c8));background:var(--op-edge, var(--beam-line, #1b2e2a))}
 .op-orb .mark{width:16px;height:16px;flex:none;color:var(--op-fg, var(--beam-ink, #dcede8))}
 body[data-scroll-locked] .op-orb{visibility:hidden}
