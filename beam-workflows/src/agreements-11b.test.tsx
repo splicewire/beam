@@ -75,6 +75,37 @@ describe('a guard param picked from declared choices', () => {
         expect(picker.textContent).toContain('Terms of Service');
         expect(document.getElementById('param-agreement')?.tagName).not.toBe('INPUT');
     });
+
+    it('labels an untitled param by its humanized key, never the raw key (APP-09b)', () => {
+        const untitledGuard = {
+            name: 'needs-review',
+            label: 'Needs review',
+            paramsSchema: {
+                type: 'object',
+                properties: {
+                    requires_review: { type: 'boolean' },
+                    reviewer_note: { type: 'string' },
+                    review_tier: { type: 'string', enum: ['light', 'full'] },
+                },
+            },
+        };
+        const blueprint: WorkflowBlueprintData = {
+            name: 'Reports',
+            places: ['draft', 'submitted'],
+            initial: ['draft'],
+            transitions: [
+                { name: 'submit', from: ['draft'], to: ['submitted'], guard: 'needs-review', effects: [], metadata: null, reason: null },
+            ],
+            metadata: null,
+        };
+        render(<WorkflowEditor initial={blueprint} guards={[untitledGuard]} effects={[]} principals={[]} onSave={() => {}} />);
+
+        expect(screen.getByText('Requires review')).toBeTruthy();
+        expect(screen.getByText('Reviewer note')).toBeTruthy();
+        expect(screen.getByRole('combobox', { name: 'Review tier' })).toBeTruthy();
+        expect(screen.queryByText('requires_review')).toBeNull();
+        expect(screen.queryByText('reviewer_note')).toBeNull();
+    });
 });
 
 describe('<WorkflowActions> shows a refused move with its reason', () => {
