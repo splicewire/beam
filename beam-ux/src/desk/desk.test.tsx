@@ -74,6 +74,54 @@ describe('OperatorDesk — chrome', () => {
         expect(screen.getByRole('button', { name: /desk/i })).toBeTruthy();
         expect(screen.getByTestId('glyph')).toBeTruthy();
     });
+
+    it('keeps the orb in a 28px edge tab in every interaction state', () => {
+        const declarations = (selector: string) => {
+            const rule = Array.from(OPERATOR_DESK_CSS.matchAll(/([^{}]+)\{([^{}]*)\}/g)).find(
+                ([, current]) => current.trim() === selector,
+            );
+            const body = rule?.[2] ?? '';
+
+            return Object.fromEntries(
+                body
+                    .split(';')
+                    .map((part) => {
+                        const colon = part.indexOf(':');
+
+                        return [part.slice(0, colon).trim(), part.slice(colon + 1).trim()];
+                    })
+                    .filter(([property]) => property !== ''),
+            );
+        };
+        const orb = declarations('.op-orb');
+
+        expect(orb.right).toBe('0');
+        expect(orb.bottom).toBe('16px');
+        expect(orb.gap).toBe('0');
+        expect(orb.padding).toBe('6px 6px 6px 5px');
+        expect(orb['font-size']).toBe('0');
+        expect(orb.border).toMatch(/^1px solid /);
+        expect(orb['border-right']).toBe('0');
+        expect(orb['border-radius']).toBe('13px 0 0 13px');
+        const markWidth = Number.parseFloat(declarations('.op-orb .mark').width);
+        const horizontalPadding = orb.padding.split(/\s+/).map(Number.parseFloat);
+        const borderWidth = Number.parseFloat(orb.border.split(' ')[0]);
+
+        expect(markWidth).toBe(16);
+        expect(horizontalPadding[3] + markWidth + horizontalPadding[1] + borderWidth).toBe(28);
+
+        const geometry = ['padding', 'font-size', 'gap', 'width', 'right'];
+
+        for (const state of [':hover', ':focus-visible', '.is-open']) {
+            const stateDeclarations = declarations(`.op-orb${state}`);
+
+            for (const property of geometry) {
+                expect(stateDeclarations[property]).toBeUndefined();
+            }
+        }
+
+        expect(declarations('.op-orb:focus-visible')['outline-offset']).toBe('-3px');
+    });
 });
 
 describe('OperatorDesk — start menu', () => {
