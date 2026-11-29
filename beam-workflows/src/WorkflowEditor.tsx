@@ -11,6 +11,7 @@ import {
     type ParamBag,
     setEffectParams,
 } from './effectParams';
+import { displayLabel } from '@schemastud/seam';
 import { humanizeWorkflowKey } from './humanizeWorkflowKey';
 import type { PrincipalKind } from './principals';
 import { RecipientPicker } from './RecipientPicker';
@@ -465,7 +466,7 @@ function EffectParams({
             {arrayProps.map(([key, schema]) => (
                 <RecipientPicker
                     key={key}
-                    label={schema.title ?? key}
+                    label={displayLabel(schema, key, { property: true })}
                     kinds={principals}
                     value={Array.isArray(value[key]) ? (value[key] as string[]) : []}
                     onChange={(next) => onChange({ ...value, [key]: next })}
@@ -573,11 +574,11 @@ function PrimitiveParamFields({
                 return choices !== null ? (
                     <div key={key} className="space-y-1">
                         <Label htmlFor={`param-${key}`} className="text-[var(--beam-ink-60)]">
-                            {schema.title ?? key}
+                            {displayLabel(schema, key, { property: true })}
                         </Label>
                         <SimpleSelect
                             id={`param-${key}`}
-                            aria-label={schema.title ?? key}
+                            aria-label={displayLabel(schema, key, { property: true })}
                             value={String(value[key] ?? schema.default ?? '')}
                             onValueChange={(picked) => onChange({ ...value, [key]: picked })}
                             options={[{ value: '', label: m.t('splicewire-beam-workflows::messages.editor_guard_none') }, ...choices]}
@@ -586,7 +587,7 @@ function PrimitiveParamFields({
                 ) : schema.type === 'boolean' ? (
                     <div key={key} className="flex items-center justify-between gap-3">
                         <Label htmlFor={`param-${key}`} className="text-[var(--beam-ink-60)]">
-                            {schema.title ?? key}
+                            {displayLabel(schema, key, { property: true })}
                         </Label>
                         <Switch
                             id={`param-${key}`}
@@ -597,7 +598,7 @@ function PrimitiveParamFields({
                 ) : schema.type === 'string' || schema.type === 'number' ? (
                     <div key={key} className="space-y-1">
                         <Label htmlFor={`param-${key}`} className="text-[var(--beam-ink-60)]">
-                            {schema.title ?? key}
+                            {displayLabel(schema, key, { property: true })}
                         </Label>
                         <Input
                             id={`param-${key}`}

@@ -23,6 +23,8 @@ export default defineConfig({
         'react-dom',
         '@tanstack/react-query',
         '@schemastud/ui',
+        // The family's one label rule (displayLabel), a host-provided peer like the foundation (launch 291).
+        '@schemastud/seam',
         // The workflow board's card board (owner-review 47) and its drag library, an optional peer: never bundled.
         '@schemastud/ui/card-board',
         '@dnd-kit/core',

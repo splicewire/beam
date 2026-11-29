@@ -64,6 +64,7 @@
     "peerDependencies": {
         "@dnd-kit/core": "^6.3.0",
         "@schemastud/messages": "^0.1.0",
+        "@schemastud/seam": "*",
         "@schemastud/ui": "*",
         "@tanstack/react-query": ">=5",
         "@xyflow/react": ">=12",
@@ -78,6 +79,7 @@
     "devDependencies": {
         "@dnd-kit/core": "^6.3.1",
         "@schemastud/messages": "github:schemastud/js#47810c9e78aca3eb452f7b34a1eaaed909f4102c&path:/messages",
+        "@schemastud/seam": "github:schemastud/js#aae63180fd740d3a9497fa2a12e7fbc7c206bc92&path:/seam",
         "@schemastud/ui": "github:schemastud/js#c6b9876262a194be8bfd8f7a4713220d1c3c9fc2&path:/ui",
         "@tanstack/react-query": "^5.62.0",
         "@testing-library/react": "^16.1.0",

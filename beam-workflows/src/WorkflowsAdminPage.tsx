@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Trash2 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
+import { displayLabel } from '@schemastud/seam';
 import {
     Button,
     Card,
@@ -450,7 +451,7 @@ function BindingPanel({
                 { type?: string; title?: string }
             >;
             Object.entries(props).forEach(([key, schema]) =>
-                fields.push({ key, title: schema.title ?? key, type: schema.type }),
+                fields.push({ key, title: displayLabel(schema, key, { property: true }), type: schema.type }),
             );
         });
         return fields;
