@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from 'react';
-import { SchemaForm } from '@schemastud/seam';
+import { SchemaForm, displayLabel } from '@schemastud/seam';
 import { Card, CardContent, CardHeader, CardTitle } from '@schemastud/ui';
 import { useIntakeSubmission } from './hooks';
 import { useIntakeServices } from './provider';
@@ -55,7 +55,8 @@ export function IntakeSectionForm({
         <Card aria-busy={submit.isPending || undefined}>
             <CardHeader>
                 <CardTitle>
-                    {String(section.schema.title ?? section.key)}
+                    {/* A declared title wins; an untitled section humanizes its key, never shows it raw (APP-09b). */}
+                    {displayLabel(section.schema, section.key, { property: true })}
                 </CardTitle>
             </CardHeader>
             <CardContent>
