@@ -27,7 +27,8 @@ import {
     type ConfigTier,
 } from './model';
 
-const TIER_DOT: Record<ConfigTier, string> = {
+/** The tier's colour, as a background class: the pill's dot, and the provenance dot. */
+export const TIER_DOT: Record<ConfigTier, string> = {
     package: 'bg-muted-foreground/45',
     host: 'bg-foreground/75',
     provider: 'bg-warning',

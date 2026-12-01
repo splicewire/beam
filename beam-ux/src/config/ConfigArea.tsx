@@ -38,10 +38,8 @@ import { AlertTriangle, Search, X } from 'lucide-react';
 import {
     asConfigSection,
     closedTiers,
-    provenance,
     sectionForRealm,
     type ConfigRealm,
-    deploySource,
     EFFECT_COPY,
     family,
     KEY_FILTER_LABEL,
@@ -54,11 +52,10 @@ import {
     type ConfigSectionData,
     type KeyFilter,
 } from './model';
-import { EffectTag, envState, FedBy, KeyValue, PlainValue, SecretValue, TierPill } from './parts';
+import { EffectTag, FedBy, KeyValue, TierPill } from './parts';
+import { CascadeLayers, DeployDirection } from './provenance';
 import { DraftBar, EditSlot, LockControl, VersionsPanel, type ConfigReleaseTarget } from './edit';
 import { englishBeamUxMessages, useBeamUxMessages, type BeamUxMessages } from '../messages.js';
-import { say } from '../message-descriptor.js';
-import { richMessage } from '../rich-message.js';
 
 export interface ConfigAreaProps<K extends ResourceKey = ResourceKey> {
     /** The `beam-config` resource as the host mounts it (laravel-beam: `Particle::mount('beam-config', …)`). */
@@ -499,11 +496,6 @@ function KeyTable({
 
 /* ───────────────────────────── the Cascade inspector ───────────────────────────── */
 
-const STANDING_NOTE = {
-    shadowed: 'splicewire-beam-ux::messages.config_standing_shadowed',
-    removed: 'splicewire-beam-ux::messages.config_standing_removed',
-} as const;
-
 export function CascadeInspector<K extends ResourceKey = ResourceKey>({
     section,
     keyData,
@@ -522,7 +514,6 @@ export function CascadeInspector<K extends ResourceKey = ResourceKey>({
     const schema = section.schema as SchemaNode;
     const label = keyLabel(schema, keyData.pointer);
     const description = keyDescription(schema, keyData.pointer);
-    const rows = provenance(keyData);
     const closed = closedTiers(keyData);
     return (
         <aside aria-label={m.t('splicewire-beam-ux::messages.config_cascade_for', { label })} data-config-inspector={keyData.pointer} className="space-y-3 rounded-lg border bg-card p-4">
@@ -563,49 +554,7 @@ export function CascadeInspector<K extends ResourceKey = ResourceKey>({
                 </>
             )}
 
-            <ol className="space-y-2" aria-label={m.t('splicewire-beam-ux::messages.config_layers')}>
-                {rows.map((row, i) =>
-                    row.kind === 'closed' ? (
-                        <li key={`closed-${row.tier}`} data-config-layer={row.tier} data-config-standing="closed" className="rounded-lg border border-dashed">
-                            <header className="flex items-center justify-between gap-2 border-b border-dashed px-3 py-1.5">
-                                <TierPill tier={row.tier} />
-                                <span className="font-mono text-[10.5px] text-muted-foreground">{m.t('splicewire-beam-ux::messages.config_standing_closed')}</span>
-                            </header>
-                            <p className="px-3 py-2 text-xs text-muted-foreground">{m.t('splicewire-beam-ux::messages.config_closed_note', { tier: m.t(TIER_WORD[row.tier]) })}</p>
-                        </li>
-                    ) : (
-                        <li
-                            key={`${row.layer.tier}-${i}`}
-                            data-config-layer={row.layer.tier}
-                            data-config-standing={row.standing}
-                            className={cn('rounded-lg border', row.standing === 'wins' ? 'ring-1 ring-primary/25' : 'opacity-80')}
-                        >
-                            <header className="flex items-center justify-between gap-2 border-b px-3 py-1.5">
-                                <TierPill tier={row.layer.tier} />
-                                <span className="truncate font-mono text-[10.5px] text-muted-foreground" title={row.layer.source ?? ''}>
-                                    {row.layer.source ?? '—'}
-                                </span>
-                            </header>
-                            <div className="space-y-0.5 px-3 py-2">
-                                {keyData.secret ? (
-                                    row.standing === 'wins' ? <SecretValue set={keyData.set} /> : <span className="font-mono text-xs text-muted-foreground">{m.t('splicewire-beam-ux::messages.config_withheld')}</span>
-                                ) : (
-                                    <PlainValue value={row.layer.value} struck={row.standing !== 'wins'} />
-                                )}
-                                {(row.standing === 'shadowed' || row.standing === 'removed') && (
-                                    <p className="font-mono text-[10.5px] text-muted-foreground">{m.t(STANDING_NOTE[row.standing])}</p>
-                                )}
-                            </div>
-                        </li>
-                    ),
-                )}
-            </ol>
-            {keyData.env && (
-                <p data-config-env-note className="font-mono text-[10.5px] text-muted-foreground">
-                    {keyData.env.name}: {m.t(envState(keyData.env.set))}
-                    {keyData.env.file && ` (${keyData.env.file}${keyData.env.line === null ? '' : `:${keyData.env.line}`})`}
-                </p>
-            )}
+            <CascadeLayers keyData={keyData} />
         </aside>
     );
 }
@@ -620,20 +569,5 @@ function ChangeNote({ section, keyData }: { section: ConfigSectionData; keyData:
             </p>
         );
     }
-    const source = deploySource(section, keyData);
-    return (
-        <p data-config-change="deploy" className="text-xs text-muted-foreground">
-            {source.kind === 'env' ? (
-                <>
-                    {richMessage(m, 'splicewire-beam-ux::messages.config_deploy_env', { name: <code className="font-mono text-foreground">{say(m, source.name)}</code> })}
-                </>
-            ) : source.kind === 'provider' ? (
-                <>{m.t('splicewire-beam-ux::messages.config_deploy_provider')}</>
-            ) : (
-                <>
-                    {richMessage(m, 'splicewire-beam-ux::messages.config_deploy_file', { name: <code className="font-mono text-foreground">{say(m, source.name)}</code> })}
-                </>
-            )}
-        </p>
-    );
+    return <DeployDirection section={section} keyData={keyData} />;
 }

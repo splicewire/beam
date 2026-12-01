@@ -1,0 +1,5 @@
+---
+"@splicewire/beam-ux": minor
+---
+
+Add provenance on a host page to `@splicewire/beam-ux/config` (config-sections ticket 12, unit 1). `ProvenanceDot` is a small per-key dot, in the colour of the tier that set the effective value, that opens the key's ladder: the tier that set it, each tier's value, and what changes it. The ladder is portalled to `document.body`, so an `overflow: hidden` DataTable cell cannot clip it. It reads through `useConfigValue`, so realm filtering and secrets hold as in the Config area: there is no dot for a key the realm cannot read, and a secret shows set or not set, never a value. `DeployDirection` names the env var, host file or service provider that changes a deploy-only key (`isDeployOnly`: not overridable, deploy effect, or a ceiling below the operator tier), from the section metadata `beam-config` already serves, in place of a bare "set at deployment" badge. It renders nothing for a key the operator or workspace can change. Both render the Cascade inspector's layer list, now exported as `CascadeLayers`; `deploySource` and `isDeployOnly` are exported too.

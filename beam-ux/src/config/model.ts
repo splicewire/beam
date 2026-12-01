@@ -343,6 +343,15 @@ export function canEdit(section: ConfigSectionData, key: ConfigKeyData, realm: C
     return true;
 }
 
+/**
+ * Whether no runtime tier can write the key, so changing it is a deploy: it is not overridable, its effect is deploy, or
+ * its ceiling stops below the operator tier (a host or provider ceiling). Such a key is changed by the env var or file
+ * {@link deploySource} names; the operator and the workspace never get a control for it.
+ */
+export function isDeployOnly(key: ConfigKeyData): boolean {
+    return !key.overridable || key.effect === 'deploy' || TIER_ORDER.indexOf(key.ceiling) < TIER_ORDER.indexOf('operator');
+}
+
 /** Whether the section schema lets the key hold an explicit null (`type` lists `null`, or `nullable: true`). */
 export function allowsNull(schema: SchemaNode, pointer: string): boolean {
     const node = nodeAt(schema, pointer);

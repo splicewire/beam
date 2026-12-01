@@ -3,10 +3,14 @@
  *
  * 10a ships the read half over the `beam-config` resource (laravel-beam ADR-0245 §8): the all-sections index, the
  * section rail, the key table and the Cascade inspector, typed from `@splicewire/beam-resources/types/config`.
+ *
+ * Ticket 12 adds provenance on a host page: `ProvenanceDot` (a key's ladder, portalled) and `DeployDirection` (what
+ * changes a deploy-only key), both over the inspector's `CascadeLayers`.
  */
 export { ConfigArea, SectionRail, SectionsIndex, SectionView, CascadeInspector, type ConfigAreaProps } from './ConfigArea';
 export { TierPill, EffectTag, FedBy, KeyValue, ReadValue, SecretValue } from './parts';
 export { useConfigValue, ConfigFields, type UseConfigValueResult, type ConfigFieldsProps } from './bind';
+export { CascadeLayers, DeployDirection, ProvenanceDot, type ProvenanceDotProps } from './provenance';
 export { EditSlot, LockControl, DraftBar, VersionsPanel, RELEASE_KIND_CONFIG, type ConfigReleaseTarget } from './edit';
 export {
     TIER_ORDER,
@@ -14,6 +18,8 @@ export {
     admitsTenant,
     allowsNull,
     canEdit,
+    deploySource,
+    isDeployOnly,
     draftFor,
     hasPendingDraft,
     isLocked,
