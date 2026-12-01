@@ -1,72 +1,72 @@
 {
-    "name": "@splicewire/beam-content",
-    "version": "0.1.8",
-    "description": "The content-medium beam surfaces: bespoke blockdoc NodeViews for the composition `content` profile's block vocabulary (content_section, content_outline). They replace blockdoc's generic BlockChromeFallback so custom content blocks render as clean, inline WYSIWYG in the shared @schemastud/blockdoc editor instead of grey inspector scaffolding. Headless + host-agnostic: each NodeView is a presentational component over the blockdoc NodeView contract; the host registers them on its nodeViewRegistry via registerContentNodeViews. @schemastud/blockdoc, lucide-react and react are host-provided peers.",
-    "license": "MIT",
-    "type": "module",
-    "main": "dist/index.js",
-    "types": "dist/index.d.ts",
-    "exports": {
-        ".": {
-            "types": "./dist/index.d.ts",
-            "import": "./dist/index.js"
-        },
-        "./messages": "./messages.default.json"
+  "name": "@splicewire/beam-content",
+  "version": "0.1.8",
+  "description": "The content-medium beam surfaces: bespoke blockdoc NodeViews for the composition `content` profile's block vocabulary (content_section, content_outline). They replace blockdoc's generic BlockChromeFallback so custom content blocks render as clean, inline WYSIWYG in the shared @schemastud/blockdoc editor instead of grey inspector scaffolding. Headless + host-agnostic: each NodeView is a presentational component over the blockdoc NodeView contract; the host registers them on its nodeViewRegistry via registerContentNodeViews. @schemastud/blockdoc, lucide-react and react are host-provided peers.",
+  "license": "MIT",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
     },
-    "sideEffects": false,
-    "files": [
-        "dist",
-        "src",
-        "README.md",
-        "messages.default.json"
-    ],
-    "publishConfig": {
-        "registry": "https://registry.npmjs.org",
-        "access": "public"
-    },
-    "repository": {
-        "type": "git",
-        "url": "https://github.com/splicewire/beam.git",
-        "directory": "beam-content"
-    },
-    "scripts": {
-        "build": "tsup",
-        "dev": "tsup --watch",
-        "test": "vitest run",
-        "typecheck": "tsc --noEmit",
-        "lint:imports": "node scripts/check-imports.mjs",
-        "prepublishOnly": "pnpm run build",
-        "messages:catalog": "node scripts/messages-catalog.mjs",
-        "messages:catalog:write": "node scripts/messages-catalog.mjs --write"
-    },
-    "schemastud": {
-        "messages": {
-            "version": 1,
-            "catalog": "./messages"
-        }
-    },
-    "peerDependencies": {
-        "@schemastud/messages": "^0.1.0 || ^0.2.0",
-        "@schemastud/blockdoc": "*",
-        "lucide-react": ">=0.400.0",
-        "react": ">=18"
-    },
-    "devDependencies": {
-        "@schemastud/messages": "github:schemastud/js#47810c9e78aca3eb452f7b34a1eaaed909f4102c&path:/messages",
-        "@schemastud/blockdoc": "github:schemastud/js#161a627e9a4f62f281e1709c9db5f10335d48859&path:/blockdoc",
-        "@schemastud/seam": "github:schemastud/js#aae63180fd740d3a9497fa2a12e7fbc7c206bc92&path:/seam",
-        "@testing-library/dom": "^10.4.1",
-        "@testing-library/react": "^16.1.0",
-        "@testing-library/user-event": "^14.5.2",
-        "@types/node": "^22.20.1",
-        "@types/react": "^19.0.0",
-        "@types/react-dom": "^19.0.0",
-        "jsdom": "^25.0.1",
-        "lucide-react": "^0.468.0",
-        "react": "^19.2.0",
-        "react-dom": "^19.2.0",
-        "tsup": "^8.5.1",
-        "typescript": "^5.7.2",
-        "vitest": "^4.1.10"
+    "./messages": "./messages.default.json"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "src",
+    "README.md",
+    "messages.default.json"
+  ],
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org",
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/splicewire/beam.git",
+    "directory": "beam-content"
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "lint:imports": "node scripts/check-imports.mjs",
+    "prepublishOnly": "pnpm run build",
+    "messages:catalog": "node scripts/messages-catalog.mjs",
+    "messages:catalog:write": "node scripts/messages-catalog.mjs --write"
+  },
+  "schemastud": {
+    "messages": {
+      "version": 1,
+      "catalog": "./messages"
     }
+  },
+  "peerDependencies": {
+    "@schemastud/messages": "^0.1.0 || ^0.2.0",
+    "@schemastud/blockdoc": "*",
+    "lucide-react": ">=0.400.0",
+    "react": ">=18"
+  },
+  "devDependencies": {
+    "@schemastud/messages": "github:schemastud/js#11040a803685553f7bdf042de7948c963c5c36f5&path:/messages",
+    "@schemastud/blockdoc": "github:schemastud/js#189e6fdbcb2e69d52962573916f76e9dcaa0dcd5&path:/blockdoc",
+    "@schemastud/seam": "github:schemastud/js#0eca2ac91985dfdc546848870fd0cfb16c54b498&path:/seam",
+    "@testing-library/dom": "^10.4.1",
+    "@testing-library/react": "^16.1.0",
+    "@testing-library/user-event": "^14.5.2",
+    "@types/node": "^22.20.1",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "jsdom": "^25.0.1",
+    "lucide-react": "^0.468.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "tsup": "^8.5.1",
+    "typescript": "^5.7.2",
+    "vitest": "^4.1.10"
+  }
 }
