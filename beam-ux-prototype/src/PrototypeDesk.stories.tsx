@@ -76,7 +76,13 @@ function SampleMain({ heading }: { heading: string }) {
 const meta = {
     title: 'UX Prototype/PrototypeDesk',
     component: PrototypeDesk,
-    parameters: { layout: 'fullscreen' },
+    parameters: {
+        layout: 'fullscreen',
+        viewport: { options: {
+            phone390: { name: 'Phone 390', styles: { width: '390px', height: '844px' } },
+            desk1440: { name: 'Desk 1440', styles: { width: '1440px', height: '900px' } },
+        } },
+    },
 } satisfies Meta<typeof PrototypeDesk>;
 
 export default meta;
@@ -137,3 +143,28 @@ export const OperatorRail: Story = {
         children: <SampleMain heading="Operator realm" />,
     },
 };
+
+/** Package-owned drawer at a phone viewport; menu starts closed. */
+export const NarrowClosed: Story = {
+    ...DottedCanvas,
+    globals: { viewport: { value: 'phone390', isRotated: false } },
+};
+
+/** The same narrow desk with the menu open, without a host wrapper. */
+export const NarrowOpen: Story = {
+    ...NarrowClosed,
+    play: async ({ canvasElement }) => {
+        const button = await new Promise<HTMLButtonElement>((resolve, reject) => {
+            const find = () => {
+                const button = canvasElement.querySelector<HTMLButtonElement>('button[aria-label="Open navigation"]');
+                if (button) { observer.disconnect(); clearTimeout(timeout); resolve(button); }
+            };
+            const observer = new MutationObserver(find);
+            const timeout = setTimeout(() => { observer.disconnect(); reject(new Error('Narrow viewport did not expose the menu')); }, 5000);
+            observer.observe(canvasElement, { childList: true, subtree: true });
+            find();
+        });
+        button.click();
+    },
+};
+export const WideDesk: Story = { ...DottedCanvas, globals: { viewport: { value: 'desk1440', isRotated: false } } };

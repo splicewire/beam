@@ -120,3 +120,15 @@ workspace root). Always run `npm install` at the **workspace root**, never insid
 
 > More chrome (`Gallery`, `VariantBar`, `SettingsFrame`, `PrototypeDesk`) lands in subsequent
 > tickets of the extraction; this README grows with them.
+
+### Responsive desk and reusable rail
+
+`PrototypeDesk` owns its responsive navigation. Below `breakpoint` (900 CSS pixels by default),
+the rail opens from the top-bar menu as a modal drawer. Escape, Close, or choosing a nav item
+closes it and restores focus to the menu; Tab stays in the drawer. At the breakpoint and above,
+the rail is inline. The top bar and actions wrap. Hosts supply brand/nav and tokens without
+selecting package DOM structure. `Rail` and `RailProps` are exported for custom chrome;
+`onSelect(key)` reports a choice and `cn` is optional.
+
+Run `node beam-ux-prototype/scripts/verify-desk.mjs` from the workspace root for the isolated
+browser interaction proof (1440/390, dismissals, focus and custom breakpoint).

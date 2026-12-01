@@ -4,6 +4,7 @@ import { MemoryRouter } from 'react-router';
 import { describe, expect, it } from 'vitest';
 import { Gallery } from '../src/Gallery';
 import { PrototypeDesk } from '../src/PrototypeDesk';
+import * as publicApi from '../src/index';
 
 const NAV = [{ items: [{ key: 'studio', label: 'Studio', icon: Clapperboard }] }];
 
@@ -61,5 +62,20 @@ describe('Gallery (beam VR pass 2)', () => {
         // The full-width <header> itself carries no horizontal inset of its own.
         const outer = html.slice(html.indexOf('<header'), html.indexOf('>', html.indexOf('<header')) + 1);
         expect(outer).not.toMatch(/\bpx-/);
+    });
+});
+
+describe('desk narrow-mode contract', () => {
+    it('exports the reusable Rail through the public package entry', () => {
+        expect(publicApi).toHaveProperty('Rail', expect.any(Function));
+    });
+    it('lets a host render Rail with the default class combiner', () => {
+        const html = renderToStaticMarkup(<publicApi.Rail groups={NAV} active="studio" />);
+        expect(html).toContain('aria-current="page"');
+        expect(html).toContain('data-nav-key="studio"');
+    });
+    it('lets the top bar and its actions wrap without host DOM selectors', () => {
+        const html = renderToStaticMarkup(<PrototypeDesk nav={NAV}><p>body</p></PrototypeDesk>);
+        expect(tagOf(html, 'desk-topbar')).toContain('flex-wrap');
     });
 });

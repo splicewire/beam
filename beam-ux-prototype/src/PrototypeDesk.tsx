@@ -12,21 +12,20 @@
  * bespoke stylesheet; the host defines those tokens in its own `:root`. Lifted from splicewire-app's
  * `_chrome/PrototypeDesk`, whose `@/` brand + `./nav` + `@/lib/utils` imports are now injections.
  */
-import { type ComponentType, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type ComponentType, type ReactNode } from 'react';
 import { cn as defaultCn, type Cn } from './cn';
 import type { NavGroup } from './types';
 
-function Rail({
-    groups,
-    active,
-    BrandComponent,
-    cn,
-}: {
+export interface RailProps {
     groups: NavGroup[];
     active?: string;
     BrandComponent?: ComponentType;
-    cn: Cn;
-}) {
+    cn?: Cn;
+    /** A host may react to a navigation choice; the desk also closes its drawer. */
+    onSelect?: (key: string) => void;
+}
+
+export function Rail({ groups, active, BrandComponent, cn = defaultCn, onSelect }: RailProps) {
     return (
         <aside className="flex w-[216px] flex-none flex-col bg-sidebar-deep py-[18px] text-sidebar-foreground">
             {/* brand — the host-injected lockup (SpliceMark + wordmark on splicewire). Absent on a host
@@ -48,10 +47,14 @@ function Rail({
                             const Icon = item.icon;
                             const isActive = item.key === active;
                             return (
-                                <div
+                                <button
+                                    type="button"
+                                    onClick={() => onSelect?.(item.key)}
+                                    aria-current={isActive ? 'page' : undefined}
+                                    data-nav-key={item.key}
                                     key={item.key}
                                     className={cn(
-                                        'flex items-center gap-2.5 rounded-md border-l-2 border-transparent px-2.5 py-2 text-[13px] transition-colors',
+                                        'flex w-full items-center gap-2.5 rounded-md border-l-2 border-transparent px-2.5 py-2 text-[13px] transition-colors',
                                         isActive
                                             ? 'border-sidebar-primary bg-sidebar-accent font-medium text-sidebar-active-foreground'
                                             : 'text-sidebar-foreground/85 hover:bg-sidebar-accent/40',
@@ -66,7 +69,7 @@ function Rail({
                                             title={`Proposed by the redesign${item.ticket ? ` (ticket ${item.ticket})` : ''} — not in today's rail`}
                                         />
                                     )}
-                                </div>
+                                </button>
                             );
                         })}
                     </div>
@@ -100,6 +103,8 @@ function Rail({
 }
 
 export interface PrototypeDeskProps {
+    /** Narrow mode applies strictly below this viewport width (CSS pixels). */
+    breakpoint?: number;
     /** The rail nav groups (host-owned data). */
     nav: NavGroup[];
     /** The brand lockup rendered at the rail top. Omit for a host with no brand mark. */
@@ -123,6 +128,7 @@ export interface PrototypeDeskProps {
 /** The desk shell skin. Wrap a prototype's `main` content in this for shipped-shell fidelity. */
 export function PrototypeDesk({
     nav,
+    breakpoint = 900,
     BrandComponent,
     active,
     breadcrumb,
@@ -132,9 +138,53 @@ export function PrototypeDesk({
     overlay,
     cn = defaultCn,
 }: PrototypeDeskProps) {
+    const [narrow, setNarrow] = useState(false);
+    const [open, setOpen] = useState(false);
+    const dialog = useRef<HTMLDialogElement>(null);
+    const trigger = useRef<HTMLButtonElement>(null);
+    const drawerId = useId();
+    useEffect(() => {
+        const media = window.matchMedia(`(width < ${breakpoint}px)`);
+        const update = () => { setNarrow(media.matches); if (!media.matches) setOpen(false); };
+        update();
+        media.addEventListener('change', update);
+        return () => media.removeEventListener('change', update);
+    }, [breakpoint]);
+    useEffect(() => {
+        const element = dialog.current;
+        if (!element) return;
+        if (narrow && open && !element.open) element.showModal();
+        else if (element.open) element.close();
+    }, [narrow, open]);
+    const close = () => {
+        setOpen(false);
+        trigger.current?.focus();
+    };
     return (
         <div className="flex h-screen overflow-hidden">
-            <Rail groups={nav} active={active} BrandComponent={BrandComponent} cn={cn} />
+            {!narrow && <Rail groups={nav} active={active} BrandComponent={BrandComponent} cn={cn} />}
+            {narrow && (
+                <dialog ref={dialog} id={drawerId} aria-label="Navigation"
+                    onCancel={close} onClose={close}
+                    onKeyDown={(event) => {
+                        if (event.key !== 'Tab') return;
+                        const controls = Array.from(event.currentTarget.querySelectorAll<HTMLElement>(
+                            'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex="0"]',
+                        ));
+                        const first = controls[0];
+                        const last = controls[controls.length - 1];
+                        if (event.shiftKey && document.activeElement === first) {
+                            event.preventDefault(); last?.focus();
+                        } else if (!event.shiftKey && document.activeElement === last) {
+                            event.preventDefault(); first?.focus();
+                        }
+                    }}
+                    className="fixed inset-y-0 left-0 m-0 h-dvh max-h-none border-0 bg-sidebar-deep p-0 text-sidebar-foreground backdrop:bg-black/40">
+                    <button type="button" autoFocus aria-label="Close navigation" onClick={close}
+                        className="m-2 rounded px-3 py-2">Close</button>
+                    <Rail groups={nav} active={active} BrandComponent={BrandComponent} cn={cn} onSelect={close} />
+                </dialog>
+            )}
 
             <div className="flex min-w-0 flex-1 flex-col">
                 {/* white hairline top bar — a fixed-height chrome row (`min-h-12`, the height it has
@@ -142,10 +192,13 @@ export function PrototypeDesk({
                     instead of collapsing to its 16px of padding. */}
                 <div
                     data-testid="desk-topbar"
-                    className="flex min-h-12 flex-none items-center gap-3 border-b border-border bg-card px-6 py-2"
+                    className="flex min-h-12 flex-none flex-wrap items-center gap-3 border-b border-border bg-card px-6 py-2"
                 >
-                    <div className="min-w-0 flex-1 text-sm">{breadcrumb}</div>
-                    <div className="flex items-center gap-2">{actions}</div>
+                    {narrow && <button ref={trigger} type="button" aria-label="Menu: open navigation"
+                        aria-controls={drawerId} aria-expanded={open} onClick={() => setOpen(true)}
+                        className="rounded px-2 py-1">Menu</button>}
+                    <div className="min-w-0 flex-1 break-words text-sm">{breadcrumb}</div>
+                    <div className="flex max-w-full flex-wrap items-center gap-2">{actions}</div>
                 </div>
 
                 {/* The canvas rides the structural cascade: `data-canvas` selects the treatment and
