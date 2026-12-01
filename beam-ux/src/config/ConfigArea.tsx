@@ -53,7 +53,7 @@ import {
     type KeyFilter,
 } from './model';
 import { EffectTag, FedBy, KeyValue, TierPill } from './parts';
-import { CascadeLayers, DeployDirection } from './provenance';
+import { DeployNote, LayerList } from './ladder';
 import { DraftBar, EditSlot, LockControl, VersionsPanel, type ConfigReleaseTarget } from './edit';
 import { englishBeamUxMessages, useBeamUxMessages, type BeamUxMessages } from '../messages.js';
 
@@ -554,7 +554,7 @@ export function CascadeInspector<K extends ResourceKey = ResourceKey>({
                 </>
             )}
 
-            <CascadeLayers keyData={keyData} />
+            <LayerList keyData={keyData} />
         </aside>
     );
 }
@@ -569,5 +569,5 @@ function ChangeNote({ section, keyData }: { section: ConfigSectionData; keyData:
             </p>
         );
     }
-    return <DeployDirection section={section} keyData={keyData} />;
+    return <DeployNote section={section} keyData={keyData} />;
 }

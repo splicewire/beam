@@ -5,7 +5,7 @@ import { QueryClient } from '@tanstack/react-query';
 import { afterEach, describe, expect, it } from 'vitest';
 import { createFrameKit } from '@schemastud/frame';
 import { createMemoryTransport } from '@schemastud/frame/testing';
-import { DeployDirection, ProvenanceDot } from './provenance';
+import { CascadeLayers, DeployDirection, ProvenanceDot } from './provenance';
 import { isDeployOnly, keyFor, sectionForRealm, type ConfigRealm, type ConfigSectionData } from './model';
 import { APP_CHAT, BEAM_UX, SECRET_CANARY } from './ConfigArea.fixtures';
 
@@ -127,37 +127,101 @@ describe('ProvenanceDot', () => {
     });
 });
 
-describe('DeployDirection', () => {
-    const key = (pointer: string) => keyFor(APP_CHAT, pointer)!;
+/** Every host-only string APP_CHAT carries: env names, the host path, layer sources, and the secret's canary value. */
+const HOST_ONLY = ['OPENAI_API_KEY', 'CHAT_DEFAULT_MODEL', 'config/app/chat.php', '.env', SECRET_CANARY];
 
-    it('names the env var that changes an env-fed host-ceiling key', () => {
-        const { container } = render(<DeployDirection section={APP_CHAT} keyData={key('/openai/api_key')} />);
+function expectNoHostData(html: string) {
+    for (const text of HOST_ONLY) expect(html).not.toContain(text);
+}
+
+/**
+ * The unmodified operator key, passed the way a caller of the earlier `{section, keyData}` API would. The public
+ * helpers take no key, so a stray `keyData` prop is ignored; this proves it cannot reach the render.
+ */
+const strayKey = (pointer: string) => ({ keyData: keyFor(APP_CHAT, pointer)! }) as object;
+
+describe('DeployDirection', () => {
+    it('names the env var that changes an env-fed host-ceiling key, in the operator realm', () => {
+        const { container } = render(<DeployDirection section={APP_CHAT} pointer="/openai/api_key" realm="operator" />);
         const note = container.querySelector('[data-config-change="deploy"]');
         expect(note?.getAttribute('data-config-deploy-source')).toBe('env');
         expect(note?.querySelector('code')?.textContent).toBe('OPENAI_API_KEY');
         expect(container.innerHTML).not.toContain(SECRET_CANARY);
     });
 
-    it('names the host file that changes a file-fed host-ceiling key', () => {
-        const { container } = render(<DeployDirection section={APP_CHAT} keyData={key('/google.cse.query/limit')} />);
+    it('names the host file that changes a file-fed host-ceiling key, in the operator realm', () => {
+        const { container } = render(<DeployDirection section={APP_CHAT} pointer="/google.cse.query/limit" realm="operator" />);
         const note = container.querySelector('[data-config-change="deploy"]');
         expect(note?.getAttribute('data-config-deploy-source')).toBe('file');
         expect(note?.querySelector('code')?.textContent).toBe('config/app/chat.php');
     });
 
     it('renders nothing for a key the operator or the workspace can change', () => {
-        const { container } = render(<DeployDirection section={APP_CHAT} keyData={key('/default_model')} />);
-        expect(container.innerHTML).toBe('');
-        const ttl = keyFor(BEAM_UX, '/cache_ttl')!;
-        expect(render(<DeployDirection section={BEAM_UX} keyData={ttl} />).container.innerHTML).toBe('');
+        expect(render(<DeployDirection section={APP_CHAT} pointer="/default_model" realm="operator" />).container.innerHTML).toBe('');
+        expect(render(<DeployDirection section={BEAM_UX} pointer="/cache_ttl" realm="operator" />).container.innerHTML).toBe('');
     });
 
-    it('names no env var or path from a tenant-realm section', () => {
+    it('regression: a tenant-projected section with the unmodified operator key names no env var or host path', () => {
         const tenant = sectionForRealm(APP_CHAT, 'tenant');
-        // A deploy-only key never reaches the tenant realm; a forced one still has no env name or path to show.
-        const forced = { ...key('/google.cse.query/limit'), env: null };
-        const { container } = render(<DeployDirection section={tenant} keyData={forced} />);
-        expect(container.textContent).not.toContain('config/app/chat.php');
+        for (const pointer of ['/openai/api_key', '/google.cse.query/limit', '/default_model']) {
+            const { container } = render(<DeployDirection section={tenant} pointer={pointer} realm="tenant" {...strayKey(pointer)} />);
+            expect(container.innerHTML).toBe('');
+        }
+    });
+
+    it('regression: the raw operator pair in the tenant realm names no env var or host path', () => {
+        for (const pointer of ['/openai/api_key', '/google.cse.query/limit', '/default_model']) {
+            const { container } = render(<DeployDirection section={APP_CHAT} pointer={pointer} realm="tenant" {...strayKey(pointer)} />);
+            expect(container.innerHTML).toBe('');
+        }
+    });
+
+    it('regression: a tenant-projected section read in the operator realm still carries no host data', () => {
+        const tenant = sectionForRealm(APP_CHAT, 'tenant');
+        const { container } = render(<DeployDirection section={tenant} pointer="/openai/api_key" realm="operator" {...strayKey('/openai/api_key')} />);
+        expect(container.innerHTML).toBe('');
+    });
+});
+
+describe('CascadeLayers', () => {
+    it('renders the key layers, its sources and its env var in the operator realm', () => {
+        const { container } = render(<CascadeLayers section={APP_CHAT} pointer="/default_model" realm="operator" />);
+        expect(container.querySelectorAll('li[data-config-layer]').length).toBe(1);
+        expect(container.textContent).toContain('config/app/chat.php:12');
+        expect(container.querySelector('[data-config-env-note]')?.textContent).toContain('CHAT_DEFAULT_MODEL');
+    });
+
+    it('regression: a tenant-projected section with the unmodified operator key shows no env name, host path or source', () => {
+        const tenant = sectionForRealm(APP_CHAT, 'tenant');
+        const { container } = render(<CascadeLayers section={tenant} pointer="/default_model" realm="tenant" {...strayKey('/default_model')} />);
+        // The tenant-tunable key keeps its layer and value, with no source and no env note.
+        expect(container.querySelectorAll('li[data-config-layer]').length).toBe(1);
+        expect(container.textContent).toContain('gpt-x');
+        expect(container.querySelector('[data-config-env-note]')).toBeNull();
+        expectNoHostData(container.innerHTML);
+    });
+
+    it('regression: an out-of-tier key renders no layer value or source, from either the tenant section or the raw pair', () => {
+        const tenant = sectionForRealm(APP_CHAT, 'tenant');
+        for (const section of [tenant, APP_CHAT]) {
+            for (const pointer of ['/openai/api_key', '/google.cse.query/limit']) {
+                const { container } = render(<CascadeLayers section={section} pointer={pointer} realm="tenant" {...strayKey(pointer)} />);
+                expect(container.innerHTML).toBe('');
+            }
+        }
+    });
+
+    it('regression: the raw operator pair in the tenant realm shows no env name, host path or source', () => {
+        const { container } = render(<CascadeLayers section={APP_CHAT} pointer="/default_model" realm="tenant" {...strayKey('/default_model')} />);
+        expect(container.querySelectorAll('li[data-config-layer]').length).toBe(1);
+        expect(container.querySelector('[data-config-env-note]')).toBeNull();
+        expectNoHostData(container.innerHTML);
+    });
+
+    it('never renders a secret value, in the operator realm', () => {
+        const { container } = render(<CascadeLayers section={APP_CHAT} pointer="/openai/api_key" realm="operator" />);
+        expect(container.querySelector('[data-config-secret]')?.getAttribute('data-config-secret')).toBe('set');
+        expect(container.innerHTML).not.toContain(SECRET_CANARY);
     });
 });
 
