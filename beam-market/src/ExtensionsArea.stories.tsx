@@ -11,7 +11,9 @@ import type {
   MarketExtension,
 } from "./types";
 const listing: MarketExtension = {
-  id: 1,
+  publicId: "public-1",
+  slug: "listing-1",
+  sellerSlug: "acme",
   name: "Team handbook",
   kind: "scaffold_pack",
   categories: ["Documentation"],
@@ -63,7 +65,9 @@ const installed: InstalledExtension = {
  */
 const paidListing: MarketExtension = {
   ...listing,
-  id: 2,
+  publicId: "public-2",
+  slug: "listing-2",
+  sellerSlug: "acme",
   name: "Waveform pro",
   kind: "beam_extension",
   isFree: false,
@@ -74,7 +78,7 @@ const paidListing: MarketExtension = {
 
 const entitlement: MarketEntitlement = {
   entitlementId: "entitlement-uuid",
-  productId: paidListing.id,
+  productId: 2,
   status: "active",
   grantedAt: "2026-09-12T00:00:00Z",
   amountLabel: "$19.00",
@@ -89,7 +93,7 @@ const entitlement: MarketEntitlement = {
 const paidInstalled: InstalledExtension = {
   ...installed,
   installId: "installed-paid-uuid",
-  productId: paidListing.id,
+  productId: 2,
   name: paidListing.name,
   kind: paidListing.kind,
   entitlement,
@@ -138,7 +142,9 @@ const unreachableMarket: MarketConnection = {
 /** A catalog row that came FROM a market — the provenance line a locally-published row has not. */
 const federatedListing: MarketExtension = {
   ...listing,
-  id: 3,
+  publicId: "public-3",
+  slug: "listing-3",
+  sellerSlug: "acme",
   name: "Demo Notes",
   kind: "beam_extension",
   sellerName: "Splicewire",
@@ -241,7 +247,7 @@ function Stage({
           },
         };
       }
-      return { productId: paidListing.id, alreadyEntitled: false, entitlement };
+      return { productId: 2, alreadyEntitled: false, entitlement };
     },
     update: async () => ({ ...installed, updateAvailable: false }),
     remove: async () => undefined,

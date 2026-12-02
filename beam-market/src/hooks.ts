@@ -6,6 +6,7 @@ import {
 } from "./provider";
 import type {
   CatalogFilters,
+  ExtensionIdentity,
   InstalledExtension,
   MarketConnection,
   MarketConnectionInput,
@@ -54,7 +55,8 @@ const catalogKey = (filters?: CatalogFilters) =>
     filters?.category ?? null,
     filters?.kind ?? null,
   ] as const;
-const listingKey = (id: number) => ["beam-market", "listing", id] as const;
+const listingKey = (identity: ExtensionIdentity | null) =>
+  ["beam-market", "listing", identity?.sellerSlug ?? null, identity?.slug ?? null] as const;
 const INSTALLED_KEY = ["beam-market", "installed"] as const;
 const CONNECTION_STATUS_KEY = ["beam-market", "connection"] as const;
 const MARKETS_KEY = ["beam-market", "markets"] as const;
@@ -68,12 +70,12 @@ export function useExtensionsCatalog(filters?: CatalogFilters) {
   });
 }
 
-export function useExtensionListing(id: number | null) {
+export function useExtensionListing(identity: ExtensionIdentity | null) {
   const { client } = useExtensionsServices();
   return useQuery({
-    queryKey: listingKey(id ?? -1),
-    queryFn: () => client.getListing(id as number),
-    enabled: id !== null,
+    queryKey: listingKey(identity),
+    queryFn: () => client.getListing(identity!),
+    enabled: identity !== null,
   });
 }
 
@@ -252,12 +254,12 @@ export function usePurchaseExtension() {
   const notify = useExtensionsNotify();
 
   return useMutation({
-    mutationFn: (id: number) => client.purchase(id),
-    onSuccess: (purchase) => {
+    mutationFn: (slug: string) => client.purchase(slug),
+    onSuccess: (purchase, slug) => {
       // The capture response bridges refetch latency; a subsequent authoritative read wins.
-      queryClient.setQueryData<MarketExtension>(
-        listingKey(purchase.productId),
-        (previous) => (previous ? { ...previous, isEntitled: true } : previous),
+      queryClient.setQueriesData<MarketExtension>(
+        { queryKey: ["beam-market", "listing"] },
+        (previous) => (previous?.slug === slug ? { ...previous, isEntitled: true } : previous),
       );
       // Both the catalog (`isEntitled`) and the Installed tab (the delivered credential) change.
       queryClient.invalidateQueries({ queryKey: ["beam-market"] });
@@ -289,7 +291,7 @@ export function useInstallExtension() {
   const notify = useExtensionsNotify();
 
   return useMutation({
-    mutationFn: (id: number) => client.install(id),
+    mutationFn: (slug: string) => client.install(slug),
     onSuccess: (result) => {
       queryClient.invalidateQueries({ queryKey: ["beam-market"] });
       notify({

@@ -14,7 +14,7 @@ import { useState } from "react";
 import { DisconnectedBanner } from "./DisconnectedBanner";
 import { useConnectionStatus, useExtensionsCatalog } from "./hooks";
 import { RequiresSplicewireBadge, TrustBadge } from "./TrustBadge";
-import type { CatalogFilters, ExtensionListingSummary } from "./types";
+import type { CatalogFilters, ExtensionIdentity, ExtensionListingSummary } from "./types";
 
 const KIND_LABELS: Record<string, string> = {
   scaffold_pack: "Scaffold Pack",
@@ -50,7 +50,7 @@ function ListingCard({
   onSelect,
 }: {
   listing: ExtensionListingSummary;
-  onSelect: (id: number) => void;
+  onSelect: (identity: ExtensionIdentity) => void;
 }) {
   return (
     <Card
@@ -60,12 +60,12 @@ function ListingCard({
       // offered" is the assertion the whole withdrawal and takedown policy turns on, and a text
       // probe over the page would also match a toast or an open detail sheet.
       data-testid="extension-card"
-      onClick={() => onSelect(listing.id)}
+      onClick={() => onSelect({ sellerSlug: listing.sellerSlug, slug: listing.slug })}
       onKeyDown={(e) => {
         if (e.key === "Enter" || e.key === " ") {
           // Consume activation before sheet autofocus moves to its Close button.
           e.preventDefault();
-          onSelect(listing.id);
+          onSelect({ sellerSlug: listing.sellerSlug, slug: listing.slug });
         }
       }}
       className="cursor-pointer transition-colors hover:border-primary/40"
@@ -150,7 +150,7 @@ export function ExtensionsCatalog({
   plays,
   onManageMarkets,
 }: {
-  onSelect: (id: number) => void;
+  onSelect: (identity: ExtensionIdentity) => void;
   /** A real, admitted host action; omitted for read-only and connect-less catalogs. */
   onManageMarkets?: () => void;
   /**
@@ -274,7 +274,7 @@ export function ExtensionsCatalog({
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {platformTier.map((listing) => (
                   <ListingCard
-                    key={listing.id}
+                    key={listing.publicId}
                     listing={listing}
                     onSelect={onSelect}
                   />
@@ -292,7 +292,7 @@ export function ExtensionsCatalog({
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {rest.map((listing) => (
                   <ListingCard
-                    key={listing.id}
+                    key={listing.publicId}
                     listing={listing}
                     onSelect={onSelect}
                   />

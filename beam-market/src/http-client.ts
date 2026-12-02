@@ -2,6 +2,7 @@ import type { ExtensionsClient } from "./provider";
 import type {
   AwaitingOpsReviewData,
   InstalledExtension,
+  ExtensionIdentity,
   MarketConnection,
   MarketConnectionInput,
   MarketExtension,
@@ -25,12 +26,12 @@ export interface ExtensionsRequest {
 }
 export interface ExtensionsEndpoints {
   catalog: string;
-  listing(id: number): string;
+  listing(identity: ExtensionIdentity): string;
   connection: string;
   installed: string;
-  install(id: number): string;
-  /** ux-demo-convergence G5 — the `market-extensions.purchase` op, keyed by the LISTING's id. */
-  purchase(id: number): string;
+  install(slug: string): string;
+  /** ux-demo-convergence G5 — the `market-extensions.purchase` op, keyed by the listing slug. */
+  purchase(slug: string): string;
   update(id: string): string;
   remove(id: string): string;
   /**

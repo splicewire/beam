@@ -33,7 +33,7 @@ beforeAll(() => {
 const CATALOG: ExtensionsCatalogRead = {
   listings: [
     {
-      id: 1,
+      publicId: "public-waveform", slug: "waveform", sellerSlug: "acme",
       name: "Acme Waveform",
       kind: "beam_extension",
       trustTier: "Official",
@@ -54,7 +54,7 @@ const CATALOG: ExtensionsCatalogRead = {
       createdAt: "2026-08-01T00:00:00Z",
     },
     {
-      id: 2,
+      publicId: "public-satellite", slug: "satellite", sellerSlug: "splicewire",
       name: "Satellite",
       kind: "beam_extension",
       trustTier: "Official",
@@ -133,11 +133,11 @@ function fakeClient(
     getInstalled: vi.fn(async () => INSTALLED),
     install: vi.fn(async () => INSTALLED[0]),
     purchase: vi.fn(async () => ({
-      productId: CATALOG.listings[0].id,
+      productId: 1,
       alreadyEntitled: false,
       entitlement: {
         entitlementId: "entitlement-uuid",
-        productId: CATALOG.listings[0].id,
+        productId: 1,
         status: "active",
         grantedAt: "2026-09-12T00:00:00Z",
         amountLabel: "$19.00",
@@ -336,7 +336,7 @@ describe("ExtensionsCatalog — isolation mount (no Laravel)", () => {
     mount(<ExtensionsCatalog onSelect={onSelect} />, client);
 
     fireEvent.click(await screen.findByText("Acme Waveform"));
-    expect(onSelect).toHaveBeenCalledWith(1);
+    expect(onSelect).toHaveBeenCalledWith({ sellerSlug: "acme", slug: "waveform" });
   });
 });
 
@@ -407,7 +407,7 @@ describe("ExtensionDetailSheet — guided pairing step (ticket 10)", () => {
   it("renders the pairing guidance off the connection-status DTO when gated and disconnected", async () => {
     const client = fakeClient();
     mount(
-      <ExtensionDetailSheet listingId={1} onOpenChange={() => {}} />,
+      <ExtensionDetailSheet listing={{ sellerSlug: "acme", slug: "waveform" }} onOpenChange={() => {}} />,
       client,
     );
 
@@ -433,7 +433,7 @@ describe("ExtensionDetailSheet — guided pairing step (ticket 10)", () => {
       })),
     });
     mount(
-      <ExtensionDetailSheet listingId={1} onOpenChange={() => {}} />,
+      <ExtensionDetailSheet listing={{ sellerSlug: "acme", slug: "waveform" }} onOpenChange={() => {}} />,
       client,
     );
 

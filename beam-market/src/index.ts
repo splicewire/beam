@@ -52,6 +52,7 @@ export type {
   MarketConnectionStatus,
   MarketEntitlement,
   MarketExtension,
+  ExtensionIdentity,
   MarketPurchase,
   TrustTier,
 } from "./types";

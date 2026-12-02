@@ -20,6 +20,8 @@ import {
 import { extensionsErrorMessage, useExtensionsServices } from "./provider";
 import { RequiresSplicewireBadge, TrustBadge } from "./TrustBadge";
 
+import type { ExtensionIdentity } from "./types";
+
 const KIND_LABELS: Record<string, string> = {
   scaffold_pack: "Scaffold Pack",
   beam_extension: "Beam Extension",
@@ -35,15 +37,15 @@ const KIND_LABELS: Record<string, string> = {
  * site-wide fact fetched once.
  */
 export function ExtensionDetailSheet({
-  listingId,
+  listing,
   onOpenChange,
   onCloseAutoFocus,
 }: {
-  listingId: number | null;
+  listing: ExtensionIdentity | null;
   onOpenChange: (open: boolean) => void;
   onCloseAutoFocus?: ComponentProps<typeof SheetContent>["onCloseAutoFocus"];
 }) {
-  const { data, isError } = useExtensionListing(listingId);
+  const { data, isError } = useExtensionListing(listing);
   const { data: connectionStatus } = useConnectionStatus();
   const install = useInstallExtension();
   const purchase = usePurchaseExtension();
@@ -58,7 +60,7 @@ export function ExtensionDetailSheet({
   useEffect(() => {
     resetInstall();
     resetPurchase();
-  }, [listingId, resetInstall, resetPurchase]);
+  }, [listing?.sellerSlug, listing?.slug, resetInstall, resetPurchase]);
 
   const awaitingReview =
     install.data &&
@@ -75,7 +77,7 @@ export function ExtensionDetailSheet({
   const needsPurchase = Boolean(data) && !data!.isFree && !data!.isEntitled;
 
   return (
-    <Sheet open={listingId !== null} onOpenChange={onOpenChange}>
+    <Sheet open={listing !== null} onOpenChange={onOpenChange}>
       <SheetContent
         side="right"
         className="w-full max-w-md overflow-y-auto"
@@ -189,7 +191,7 @@ export function ExtensionDetailSheet({
                   disabled={
                     !mayPurchase || purchase.isPending || gatedAndDisconnected
                   }
-                  onClick={() => purchase.mutate(data.id)}
+                  onClick={() => purchase.mutate(data.slug)}
                 >
                   {purchase.isPending
                     ? "Purchasing…"
@@ -207,7 +209,7 @@ export function ExtensionDetailSheet({
                     Boolean(awaitingReview) ||
                     (data.requiresSplicewire && !connectionStatus)
                   }
-                  onClick={() => install.mutate(data.id)}
+                  onClick={() => install.mutate(data.slug)}
                 >
                   {awaitingReview
                     ? "Awaiting review"

@@ -6,6 +6,8 @@ import { InstalledTab } from './InstalledTab';
 import { MarketConnectionPanel } from './MarketConnectionPanel';
 import { useExtensionsServices } from './provider';
 
+import type { ExtensionIdentity } from './types';
+
 type Tab = 'browse' | 'installed' | 'market';
 
 /**
@@ -26,7 +28,7 @@ export function ExtensionsArea({
   plays?: readonly string[];
 }) {
     const [tab, setTab] = useState<Tab>('browse');
-    const [selectedListingId, setSelectedListingId] = useState<number | null>(null);
+    const [selectedListing, setSelectedListing] = useState<ExtensionIdentity | null>(null);
     const detailTrigger = useRef<HTMLElement | null>(null);
     const { client, can } = useExtensionsServices();
     const hasMarketActions = Boolean(client.connectMarket || client.syncMarket || client.disconnectMarket);
@@ -62,12 +64,12 @@ export function ExtensionsArea({
 
             {activeTab === 'browse' && (
                 <ExtensionsCatalog
-                    onSelect={(id) => {
+                    onSelect={(identity) => {
                         detailTrigger.current =
                             document.activeElement instanceof HTMLElement && document.activeElement !== document.body
                                 ? document.activeElement
                                 : null;
-                        setSelectedListingId(id);
+                        setSelectedListing(identity);
                     }}
                     plays={plays}
                     onManageMarkets={canConnectMarket ? () => setTab('market') : undefined}
@@ -77,7 +79,7 @@ export function ExtensionsArea({
             {activeTab === 'market' && <MarketConnectionPanel />}
 
             <ExtensionDetailSheet
-                listingId={selectedListingId}
+                listing={selectedListing}
                 onCloseAutoFocus={(event) => {
                     // Catalogue cards open a controlled sheet without a registered SheetTrigger.
                     if (detailTrigger.current?.isConnected) {
@@ -86,7 +88,7 @@ export function ExtensionsArea({
                     }
                 }}
                 onOpenChange={(open) => {
-                    if (!open) setSelectedListingId(null);
+                    if (!open) setSelectedListing(null);
                 }}
             />
         </div>

@@ -47,7 +47,9 @@ notes: string | null,
 };
 
 export type MarketExtensionData = {
-id: number,
+publicId: string,
+slug: string,
+sellerSlug: string,
 name: string,
 kind: string,
 categories: string[],

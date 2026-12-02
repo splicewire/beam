@@ -31,7 +31,7 @@ beforeAll(() => {
  * acquisition the server would refuse, and never reads a declined payment as a purchase.
  */
 const PAID: MarketExtension = {
-  id: 2,
+  publicId: "public-waveform-pro", slug: "waveform-pro", sellerSlug: "acme",
   name: "Waveform pro",
   kind: "beam_extension",
   categories: [],
@@ -54,7 +54,7 @@ const PAID: MarketExtension = {
 
 const ENTITLEMENT: MarketEntitlement = {
   entitlementId: "entitlement-uuid",
-  productId: PAID.id,
+  productId: 2,
   status: "active",
   grantedAt: "2026-09-12T00:00:00Z",
   amountLabel: "$19.00",
@@ -111,7 +111,7 @@ describe("a paid listing the buyer does not own", () => {
   it("offers the purchase and never the install", async () => {
     const install = vi.fn();
     mount(
-      <ExtensionDetailSheet listingId={PAID.id} onOpenChange={() => {}} />,
+      <ExtensionDetailSheet listing={{ sellerSlug: PAID.sellerSlug, slug: PAID.slug }} onOpenChange={() => {}} />,
       client({ install }),
     );
 
@@ -135,7 +135,7 @@ describe("a paid listing the buyer does not own", () => {
     });
 
     mount(
-      <ExtensionDetailSheet listingId={PAID.id} onOpenChange={() => {}} />,
+      <ExtensionDetailSheet listing={{ sellerSlug: PAID.sellerSlug, slug: PAID.slug }} onOpenChange={() => {}} />,
       client({ purchase } as unknown as Partial<ExtensionsClient>),
     );
 
@@ -158,14 +158,14 @@ describe("a paid listing the buyer does not own", () => {
     const purchase = vi.fn(async () => {
       entitled = true;
       return {
-        productId: PAID.id,
+        productId: 2,
         alreadyEntitled: false,
         entitlement: ENTITLEMENT,
       };
     });
 
     mount(
-      <ExtensionDetailSheet listingId={PAID.id} onOpenChange={() => {}} />,
+      <ExtensionDetailSheet listing={{ sellerSlug: PAID.sellerSlug, slug: PAID.slug }} onOpenChange={() => {}} />,
       client({
         purchase,
         getListing: vi.fn(async () => ({ ...PAID, isEntitled: entitled })),
@@ -192,7 +192,7 @@ describe("a paid listing the buyer does not own", () => {
 describe("a paid listing the buyer owns", () => {
   it("offers the install", async () => {
     mount(
-      <ExtensionDetailSheet listingId={PAID.id} onOpenChange={() => {}} />,
+      <ExtensionDetailSheet listing={{ sellerSlug: PAID.sellerSlug, slug: PAID.slug }} onOpenChange={() => {}} />,
       client({
         getListing: vi.fn(async () => ({ ...PAID, isEntitled: true })),
       }),
@@ -206,7 +206,7 @@ describe("a paid listing the buyer owns", () => {
   it("carries the credential on the Installed row, beside the deployment step it unlocks", async () => {
     const installed: InstalledExtension = {
       installId: "install-uuid",
-      productId: PAID.id,
+      productId: 2,
       name: PAID.name,
       kind: PAID.kind,
       trustTier: PAID.trustTier,
@@ -252,7 +252,7 @@ describe("a member without the install ability", () => {
       (ability: string) => ability !== "market-extensions.install",
     );
     mount(
-      <ExtensionDetailSheet listingId={PAID.id} onOpenChange={() => {}} />,
+      <ExtensionDetailSheet listing={{ sellerSlug: PAID.sellerSlug, slug: PAID.slug }} onOpenChange={() => {}} />,
       client({
         getListing: vi.fn(async () => ({ ...PAID, isEntitled: true })),
       }),
@@ -266,13 +266,13 @@ describe("a member without the install ability", () => {
     expect(screen.getByText(/don't have permission to install/i)).toBeTruthy();
     expect(can).toHaveBeenCalledWith(
       "market-extensions.install",
-      expect.objectContaining({ id: PAID.id }),
+      expect.objectContaining({ publicId: PAID.publicId }),
     );
   });
 
   it("keeps the Install button enabled when the host grants the ability or says nothing", async () => {
     mount(
-      <ExtensionDetailSheet listingId={PAID.id} onOpenChange={() => {}} />,
+      <ExtensionDetailSheet listing={{ sellerSlug: PAID.sellerSlug, slug: PAID.slug }} onOpenChange={() => {}} />,
       client({
         getListing: vi.fn(async () => ({ ...PAID, isEntitled: true })),
       }),
@@ -312,14 +312,14 @@ it("removes a revealed purchase key after authoritative denial and keeps it abse
     purchase: vi.fn(async () => {
       entitled = true;
       return {
-        productId: PAID.id,
+        productId: 2,
         alreadyEntitled: false,
         entitlement: ENTITLEMENT,
       };
     }),
   });
   const view = mount(
-    <ExtensionDetailSheet listingId={PAID.id} onOpenChange={() => {}} />,
+    <ExtensionDetailSheet listing={{ sellerSlug: PAID.sellerSlug, slug: PAID.slug }} onOpenChange={() => {}} />,
     fake,
   );
   await userEvent.click(
@@ -332,7 +332,7 @@ it("removes a revealed purchase key after authoritative denial and keeps it abse
   entitled = false;
   await act(async () => {
     await view.queryClient.invalidateQueries({
-      queryKey: ["beam-market", "listing", PAID.id],
+      queryKey: ["beam-market", "listing", PAID.sellerSlug, PAID.slug],
     });
   });
   await waitFor(() =>
@@ -340,10 +340,10 @@ it("removes a revealed purchase key after authoritative denial and keeps it abse
   );
   expect(screen.queryByRole("button", { name: "Install" })).toBeNull();
   view.rerender(
-    <ExtensionDetailSheet listingId={null} onOpenChange={() => {}} />,
+    <ExtensionDetailSheet listing={null} onOpenChange={() => {}} />,
   );
   view.rerender(
-    <ExtensionDetailSheet listingId={PAID.id} onOpenChange={() => {}} />,
+    <ExtensionDetailSheet listing={{ sellerSlug: PAID.sellerSlug, slug: PAID.slug }} onOpenChange={() => {}} />,
   );
   expect(
     await screen.findByRole("button", { name: "Buy $19.00" }),
@@ -354,7 +354,7 @@ it("removes a revealed purchase key after authoritative denial and keeps it abse
 it("does not offer an enabled checkout when the host denies purchase", async () => {
   const purchase = vi.fn();
   mount(
-    <ExtensionDetailSheet listingId={PAID.id} onOpenChange={() => {}} />,
+    <ExtensionDetailSheet listing={{ sellerSlug: PAID.sellerSlug, slug: PAID.slug }} onOpenChange={() => {}} />,
     client({ purchase }),
     { can: (ability) => ability !== "market-extensions.purchase" },
   );
@@ -381,7 +381,7 @@ it.each([
       return Boolean(subject && !subject.isFree && subject.isEntitled);
     };
     mount(
-      <ExtensionDetailSheet listingId={PAID.id} onOpenChange={() => {}} />,
+      <ExtensionDetailSheet listing={{ sellerSlug: PAID.sellerSlug, slug: PAID.slug }} onOpenChange={() => {}} />,
       client({ getListing: vi.fn(async () => listing) }),
       { can },
     );
@@ -401,7 +401,7 @@ it.each([
 it("preserves one-argument operator permission for a free listing", async () => {
   const listing = { ...PAID, isFree: true };
   mount(
-    <ExtensionDetailSheet listingId={PAID.id} onOpenChange={() => {}} />,
+    <ExtensionDetailSheet listing={{ sellerSlug: PAID.sellerSlug, slug: PAID.slug }} onOpenChange={() => {}} />,
     client({ getListing: vi.fn(async () => listing) }),
     { can: (ability) => ability === "market-extensions.install" },
   );

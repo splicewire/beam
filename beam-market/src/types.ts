@@ -21,6 +21,8 @@ import type {
   PairingGuidanceData,
 } from "@splicewire/beam-resources/types/market";
 
+export type ExtensionIdentity = Pick<MarketExtensionData, "sellerSlug" | "slug">;
+
 export type {
   ConnectionStatusData,
   ExtensionChangelogEntryData,

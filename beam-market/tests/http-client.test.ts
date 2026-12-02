@@ -6,7 +6,7 @@ import {
 } from "../src/http-client";
 const endpoints: ExtensionsEndpoints = {
   catalog: "/catalog",
-  listing: (id) => `/catalog/${id}`,
+  listing: ({ sellerSlug, slug }) => `/sellers/${sellerSlug}/catalog/${slug}`,
   connection: "https://central.example.test/connection",
   installed: "/installed",
   install: (id) => `/catalog/${id}/install`,
@@ -173,7 +173,7 @@ describe("Extensions wire adapter", () => {
       transport(() => ({ status: 202, data: { data: pending } })),
       endpoints,
     );
-    expect(await client.install(2)).toEqual(pending);
+    expect(await client.install("waveform")).toEqual(pending);
     expect(await client.remove("install-uuid")).toEqual(pending);
   });
   it("uses the configured central connection URL independently of the catalog URL", async () => {
@@ -191,4 +191,17 @@ describe("Extensions wire adapter", () => {
       undefined,
     );
   });
+});
+
+it("addresses detail by seller and listing slug and mutations by listing slug", async () => {
+  const request = vi.fn(() => ({ status: 200, data: { data: {} } }));
+  const client = createExtensionsClient(transport(request), endpoints);
+  await client.getListing({ sellerSlug: "acme", slug: "waveform" });
+  await client.install("waveform");
+  await client.purchase("waveform");
+  expect(request.mock.calls).toEqual([
+    ["GET", "/sellers/acme/catalog/waveform", undefined],
+    ["POST", "/catalog/waveform/install", undefined],
+    ["POST", "/catalog/waveform/purchase", undefined],
+  ]);
 });

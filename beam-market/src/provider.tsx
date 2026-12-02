@@ -2,6 +2,7 @@ import { createContext, useContext, type ReactNode } from "react";
 import type {
   AwaitingOpsReviewData,
   CatalogFilters,
+  ExtensionIdentity,
   ConnectionStatus,
   ExtensionListingDetail,
   ExtensionsCatalog,
@@ -20,7 +21,7 @@ import type {
 // splicewire-marketplace-build ticket 08 (REVISION): `getCatalog`/`getListing` now point at the
 // declarative `market-extensions` particle resource (a host mounts it via
 // `Route::particleResource('extensions', 'market-extensions', …)`, e.g. `/extensions` /
-// `/extensions/{id}`) instead of the retired bespoke `/api/beam-market/extensions` controller —
+// `/sellers/{sellerSlug}/extensions/{slug}`) instead of the retired bespoke `/api/beam-market/extensions` controller —
 // filter with the data-filters query-param convention (`?filter[kind]=…&filter[category]=…`), not
 // the old `?kind=&category=` pair. `getConnectionStatus` is NEW: the site-wide connection fact,
 // called once (not per listing) — see `laravel-beam-market`'s own `ConnectionStatusController`.
@@ -32,7 +33,7 @@ import type {
 // package renders one page, no pager UI yet); only `data` need be resolved.
 export interface ExtensionsClient {
   getCatalog(filters?: CatalogFilters): Promise<ExtensionsCatalog>;
-  getListing(id: number): Promise<ExtensionListingDetail>;
+  getListing(identity: ExtensionIdentity): Promise<ExtensionListingDetail>;
   getConnectionStatus(): Promise<ConnectionStatus>;
   getInstalled(): Promise<InstalledExtension[]>;
   /**
@@ -41,8 +42,8 @@ export interface ExtensionsClient {
    * on a declined payment (402) exactly as it rejects on any other refusal — a decline is not a
    * successful purchase with a sad field, and the surfaces branch on the rejection.
    */
-  purchase(id: number): Promise<MarketPurchase>;
-  install(id: number): Promise<InstalledExtension | AwaitingOpsReviewData>;
+  purchase(slug: string): Promise<MarketPurchase>;
+  install(slug: string): Promise<InstalledExtension | AwaitingOpsReviewData>;
   /**
    * ux-demo-convergence G5 (G5-CATALOG-FEDERATION) — connect this site to a market host.
    *
