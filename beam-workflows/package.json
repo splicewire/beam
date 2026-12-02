@@ -1,102 +1,102 @@
 {
-    "name": "@splicewire/beam-workflows",
-    "version": "0.5.3",
-    "description": "The workflows-domain beam surfaces, authored pre-packaged and DTO-first (rehome-components, ADR-0092). Mirrors the PHP splicewire/laravel-beam-workflows package by domain. Ships the workflows administration surface — lineage admin, the schema-driven blueprint editor, the read-only diff/graph previews, the recipient picker, the marking-migration wizard, and the runtime lifecycle Stepper — as portable, tenancy-agnostic components: they own their react-query data logic, take their transport + real-time subscription + feedback + host chrome as injected services (never app-local imports), and type off the generated Workflow* projections delivered via @splicewire/beam-resources. Generic UI comes from the @schemastud/ui foundation; @xyflow/react is a host-provided peer.",
-    "license": "MIT",
-    "type": "module",
-    "main": "dist/index.js",
-    "types": "dist/index.d.ts",
-    "exports": {
-        ".": {
-            "types": "./dist/index.d.ts",
-            "import": "./dist/index.js"
-        },
-        "./action-form": {
-            "types": "./dist/action-form.d.ts",
-            "import": "./dist/action-form.js"
-        },
-        "./workflow-board": {
-            "types": "./dist/workflow-board.d.ts",
-            "import": "./dist/workflow-board.js"
-        },
-        "./messages": "./messages.default.json",
-        "./messages.js": {
-            "types": "./messages.default.d.ts",
-            "default": "./messages.default.js"
-        }
+  "name": "@splicewire/beam-workflows",
+  "version": "0.5.3",
+  "description": "The workflows-domain beam surfaces, authored pre-packaged and DTO-first (rehome-components, ADR-0092). Mirrors the PHP splicewire/laravel-beam-workflows package by domain. Ships the workflows administration surface — lineage admin, the schema-driven blueprint editor, the read-only diff/graph previews, the recipient picker, the marking-migration wizard, and the runtime lifecycle Stepper — as portable, tenancy-agnostic components: they own their react-query data logic, take their transport + real-time subscription + feedback + host chrome as injected services (never app-local imports), and type off the generated Workflow* projections delivered via @splicewire/beam-resources. Generic UI comes from the @schemastud/ui foundation; @xyflow/react is a host-provided peer.",
+  "license": "MIT",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
     },
-    "sideEffects": false,
-    "files": [
-        "dist",
-        "src",
-        "README.md",
-        "messages.default.json",
-        "messages.default.js",
-        "messages.default.d.ts"
-    ],
-    "publishConfig": {
-        "registry": "https://registry.npmjs.org",
-        "access": "public"
+    "./action-form": {
+      "types": "./dist/action-form.d.ts",
+      "import": "./dist/action-form.js"
     },
-    "repository": {
-        "type": "git",
-        "url": "https://github.com/splicewire/beam.git",
-        "directory": "beam-workflows"
+    "./workflow-board": {
+      "types": "./dist/workflow-board.d.ts",
+      "import": "./dist/workflow-board.js"
     },
-    "scripts": {
-        "build": "tsup && pnpm run test:node",
-        "dev": "tsup --watch",
-        "test": "vitest run",
-        "test:node": "node scripts/node-smoke.mjs",
-        "typecheck": "tsc --noEmit",
-        "lint:imports": "node scripts/check-imports.mjs",
-        "prepublishOnly": "pnpm run build",
-        "build:action-form": "tsup --config tsup.action-form.config.ts",
-        "messages:catalog": "node scripts/messages-catalog.mjs",
-        "messages:catalog:write": "node scripts/messages-catalog.mjs --write"
-    },
-    "schemastud": {
-        "messages": {
-            "version": 1,
-            "catalog": "./messages"
-        }
-    },
-    "peerDependencies": {
-        "@dnd-kit/core": "^6.3.0",
-        "@schemastud/messages": "^0.1.0 || ^0.2.0",
-        "@schemastud/seam": "*",
-        "@schemastud/ui": "*",
-        "@tanstack/react-query": ">=5",
-        "@xyflow/react": ">=12",
-        "lucide-react": ">=0.400.0",
-        "react": ">=18"
-    },
-    "peerDependenciesMeta": {
-        "@dnd-kit/core": {
-            "optional": true
-        }
-    },
-    "devDependencies": {
-        "@dnd-kit/core": "^6.3.1",
-        "@schemastud/messages": "github:schemastud/js#47810c9e78aca3eb452f7b34a1eaaed909f4102c&path:/messages",
-        "@schemastud/seam": "github:schemastud/js#aae63180fd740d3a9497fa2a12e7fbc7c206bc92&path:/seam",
-        "@schemastud/ui": "github:schemastud/js#c6b9876262a194be8bfd8f7a4713220d1c3c9fc2&path:/ui",
-        "@tanstack/react-query": "^5.62.0",
-        "@testing-library/react": "^16.1.0",
-        "@testing-library/user-event": "^14.5.2",
-        "@types/node": "^22.20.1",
-        "@types/react": "^19.0.0",
-        "@xyflow/react": "^12.4.0",
-        "jsdom": "^25.0.1",
-        "lucide-react": "^0.468.0",
-        "react": "^19.2.0",
-        "react-dom": "^19.2.0",
-        "tsup": "^8.5.1",
-        "typescript": "^5.7.2",
-        "vitest": "^4.1.10",
-        "@splicewire/beam-resources": "file:../beam-resources"
-    },
-    "dependencies": {
-        "@splicewire/beam-resources": "^0.5.0"
+    "./messages": "./messages.default.json",
+    "./messages.js": {
+      "types": "./messages.default.d.ts",
+      "default": "./messages.default.js"
     }
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "src",
+    "README.md",
+    "messages.default.json",
+    "messages.default.js",
+    "messages.default.d.ts"
+  ],
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org",
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/splicewire/beam.git",
+    "directory": "beam-workflows"
+  },
+  "scripts": {
+    "build": "tsup && pnpm run test:node",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "test:node": "node scripts/node-smoke.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint:imports": "node scripts/check-imports.mjs",
+    "prepublishOnly": "pnpm run build",
+    "build:action-form": "tsup --config tsup.action-form.config.ts",
+    "messages:catalog": "node scripts/messages-catalog.mjs",
+    "messages:catalog:write": "node scripts/messages-catalog.mjs --write"
+  },
+  "schemastud": {
+    "messages": {
+      "version": 1,
+      "catalog": "./messages"
+    }
+  },
+  "peerDependencies": {
+    "@dnd-kit/core": "^6.3.0",
+    "@schemastud/messages": "^0.1.0 || ^0.2.0",
+    "@schemastud/seam": "*",
+    "@schemastud/ui": "*",
+    "@tanstack/react-query": ">=5",
+    "@xyflow/react": ">=12",
+    "lucide-react": ">=0.400.0",
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "@dnd-kit/core": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@dnd-kit/core": "^6.3.1",
+    "@schemastud/messages": "github:schemastud/js#11040a803685553f7bdf042de7948c963c5c36f5&path:/messages",
+    "@schemastud/seam": "github:schemastud/js#0eca2ac91985dfdc546848870fd0cfb16c54b498&path:/seam",
+    "@schemastud/ui": "github:schemastud/js#bfd2360816396f313a5e205759a9c1cf541daa1f&path:/ui",
+    "@tanstack/react-query": "^5.62.0",
+    "@testing-library/react": "^16.1.0",
+    "@testing-library/user-event": "^14.5.2",
+    "@types/node": "^22.20.1",
+    "@types/react": "^19.0.0",
+    "@xyflow/react": "^12.4.0",
+    "jsdom": "^25.0.1",
+    "lucide-react": "^0.468.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "tsup": "^8.5.1",
+    "typescript": "^5.7.2",
+    "vitest": "^4.1.10",
+    "@splicewire/beam-resources": "github:splicewire/beam#2d8e33a5420408274c1a6ba3b6d9a16d1e13a78e&path:/beam-resources"
+  },
+  "dependencies": {
+    "@splicewire/beam-resources": "github:splicewire/beam#2d8e33a5420408274c1a6ba3b6d9a16d1e13a78e&path:/beam-resources"
+  }
 }
