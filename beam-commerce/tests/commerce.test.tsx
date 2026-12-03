@@ -155,7 +155,7 @@ const SUBSCRIPTION: SubscriptionView = {
         earliestBillablePeriod: '2026-01',
         latestBillablePeriod: '2026-08',
     },
-    hasStripeId: true,
+    portalAvailable: true,
     stripePriceId: 'price_1',
     capabilityLabels: { 'generate.song': 'Generate songs' },
     lifecycle: 'active',
@@ -734,8 +734,8 @@ describe('SubscriptionSurface — isolation mount', () => {
 //
 // The surface states how the subscription is funded and never infers "Free tier" from a missing price id. A paid plan
 // that is unfunded (I1) reads "Awaiting payment" with a pay action when checkout is offerable.
-function subscriptionWith(funding: Record<string, unknown>, stripePriceId: string | null = 'price_1', hasStripeId = false) {
-    return { ...SUBSCRIPTION, hasStripeId, stripePriceId, subscription: { ...SUBSCRIPTION.subscription!, ...funding } } as typeof SUBSCRIPTION;
+function subscriptionWith(funding: Record<string, unknown>, stripePriceId: string | null = 'price_1', portalAvailable = false) {
+    return { ...SUBSCRIPTION, portalAvailable, stripePriceId, subscription: { ...SUBSCRIPTION.subscription!, ...funding } } as typeof SUBSCRIPTION;
 }
 
 describe('SubscriptionSurface — funding', () => {

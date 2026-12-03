@@ -282,7 +282,7 @@ export function makeCommerceClient(mock: CommerceMockConfig = {}): CommerceClien
         getBillPreview: async () => null,
         getSubscription: async () => ({
             subscription: null,
-            hasStripeId: false,
+            portalAvailable: false,
             stripePriceId: null,
             capabilityLabels: {},
             lifecycle: 'none',

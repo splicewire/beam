@@ -384,7 +384,7 @@ export function SubscriptionSurface({
                 </p>
             )}
         </div>
-    ) : data?.hasStripeId ? (
+    ) : data?.portalAvailable ? (
         <div className="flex max-w-64 flex-col items-end gap-1">
             <Button
                 variant="outline"
