@@ -38,7 +38,6 @@ function cell(over: Partial<CalendarCell> = {}): CalendarCell {
         output: null,
         status: 'stale',
         approvedAt: null,
-        decision: null,
         provenance: null,
         parentId: null,
         order: 0,
@@ -46,7 +45,6 @@ function cell(over: Partial<CalendarCell> = {}): CalendarCell {
         createdAt: null,
         updatedAt: null,
         children: null,
-        compositionRevision: null,
         ...over,
     };
 }
