@@ -14,7 +14,7 @@ import { MockFrameProvider, WithQuery } from './story-harness';
 /**
  * Calendar/CalendarCellForm (frame-canonical-forms ticket 27→02). The rehomed purpose-built
  * calendar item editor — a pre-packaged, DTO-first data-surface (rehome-ui / ADR-0116) typed off
- * the `@splicewire/_resources` CompositionCell DTO. It replaces the raw JSON-schema cell dump with
+ * the `@splicewire/beam-resources` CompositionCell DTO. It replaces the raw JSON-schema cell dump with
  * intuitive controls, posting the exact same `slots` to the same endpoints via the INJECTED client.
  * Rendered here over an in-memory `CalendarCellClient` + a demo content-picker slot (the four-kind
  * injection: `client` REQUIRED / `notify` / `renderContentPicker` renderX / no `subscribe`).

@@ -1,7 +1,7 @@
 {
     "name": "@splicewire/beam-calendar",
     "version": "0.1.0",
-    "description": "The vocab-aware calendar satellite: ONE CompositionCalendar component, mounted twice (aggregate + single), sitting on the source-blind @schemastud/big-calendar foundation and the @splicewire/_resources calendar projection DTO. It knows 'calendar'/'composition'/'channel'/ADR-0070 exist and spreads the aggregate-vs-single difference across the vendor seam — while the foundation stays source-blind. Never imports react-big-calendar directly (foundation-only). Maps the projection DTO into FoundationCalendarEvent, encodes the (composition, cell/series, recurrence) write-target ref codec, resolves the per-mount hue axis (single = Kind, aggregate = provenance), and injects the vocab renderX chrome (event badge, provenance/status facets, lane headers). Mirrors the PHP splicewire/laravel-beam-calendar package by domain (deferred). big-calendar-surface PRD §3/§4/§5/§7.",
+    "description": "The vocab-aware calendar satellite: ONE CompositionCalendar component, mounted twice (aggregate + single), sitting on the source-blind @schemastud/big-calendar foundation and the @splicewire/beam-resources calendar projection DTO. It knows 'calendar'/'composition'/'channel'/ADR-0070 exist and spreads the aggregate-vs-single difference across the vendor seam — while the foundation stays source-blind. Never imports react-big-calendar directly (foundation-only). Maps the projection DTO into FoundationCalendarEvent, encodes the (composition, cell/series, recurrence) write-target ref codec, resolves the per-mount hue axis (single = Kind, aggregate = provenance), and injects the vocab renderX chrome (event badge, provenance/status facets, lane headers). Mirrors the PHP splicewire/laravel-beam-calendars public wire contracts. big-calendar-surface PRD §3/§4/§5/§7.",
     "license": "MIT",
     "type": "module",
     "main": "dist/index.js",
@@ -32,7 +32,7 @@
     "scripts": {
         "build": "tsup",
         "dev": "tsup --watch",
-        "test": "vitest run",
+        "test": "node --test checks/public-resources.mjs && vitest run",
         "typecheck": "tsc --noEmit",
         "lint:imports": "node scripts/check-imports.mjs",
         "prepublishOnly": "pnpm run build",
@@ -49,7 +49,7 @@
         "@schemastud/big-calendar": "*",
         "@schemastud/messages": "^0.1.0",
         "@schemastud/ui": "*",
-        "@splicewire/_resources": ">=0.5.0 <0.7.0 || ^0.7.0 || ^0.8.0",
+        "@splicewire/beam-resources": ">=0.5.0",
         "@tanstack/react-query": ">=5",
         "lucide-react": ">=0.400.0",
         "react": ">=18"
@@ -59,7 +59,7 @@
         "@schemastud/frame": "github:schemastud/js#9503dcf4d839c269ee6053a6a421800bbbb7f974&path:/frame",
         "@schemastud/messages": "github:schemastud/js#47810c9e78aca3eb452f7b34a1eaaed909f4102c&path:/messages",
         "@schemastud/ui": "github:schemastud/js#abef468b39df9b1e81fd9a2081e69f8094c60e4e&path:/ui",
-        "@splicewire/_resources": "git+https://github.com/splicewire/_resources.git#256ff8f076f2163b02b74dcd72854295d66be70d",
+        "@splicewire/beam-resources": "file:../beam-resources",
         "@tanstack/react-query": "^5.62.0",
         "@testing-library/dom": "^10.4.1",
         "@testing-library/react": "^16.1.0",

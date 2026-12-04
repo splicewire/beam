@@ -1,6 +1,6 @@
 // @splicewire/beam-calendar — the vocab-aware calendar satellite (big-calendar-surface
 // PRD §3/§4/§5/§7). ONE CompositionCalendar, mounted twice (aggregate + single), on the
-// source-blind @schemastud/big-calendar foundation + the @splicewire/_resources projection
+// source-blind @schemastud/big-calendar foundation + the @splicewire/beam-resources projection
 // DTO. It knows calendar/composition/channel/ADR-0070 exist and spreads the aggregate-vs-
 // single difference across the vendor seam; it NEVER imports react-big-calendar.
 
@@ -22,7 +22,7 @@ export { EventBadge, LaneHeader, Filters, type FacetState } from './chrome';
 
 // ── The rehomed CalendarCellForm surface (frame-canonical-forms ticket 02) ──────────────
 // A pre-packaged, DTO-first data-surface (rehome-ui / ADR-0116): the purpose-built calendar
-// item editor, typed off the @splicewire/_resources CompositionCell DTO, with its four
+// item editor, typed off the @splicewire/beam-resources CompositionCell DTO, with its four
 // host-couplings injected via the four kinds (client REQUIRED / notify·onError / renderX /
 // subscribe-none). Its react-query layer travels inside the package (cell-hooks) and calls the
 // injected client.
@@ -42,7 +42,7 @@ export type {
     CalendarCellFormServices,
 } from './cell-types';
 
-// types.ts: the generated projection DTO (re-exported off @splicewire/_resources) + the
+// types.ts: the generated projection DTO (re-exported off @splicewire/beam-resources) + the
 // four-kind foundation contract + the satellite-facing transport/props/ref types.
 export type {
     CalendarEventData,

@@ -23,7 +23,7 @@ export function readMeta(event: FoundationCalendarEvent): CalendarEventMeta {
 
 /**
  * Map the slice-05 projection DTO INTO a {@see FoundationCalendarEvent} (PRD §4.2). The
- * foundation cannot depend on `@splicewire/_resources`, so this mapping lives here.
+ * foundation cannot depend on `@splicewire/beam-resources`, so this mapping lives here.
  *
  *  - `sourceId` (top-level, routable) = the OWNING CALENDAR — the write target and the
  *    aggregate provenance axis. The referenced published composition lives in `meta`.

@@ -11,9 +11,9 @@ export default defineConfig({
     // foundation and lucide icons the host already carries. The satellite NEVER imports
     // react-big-calendar directly (foundation-only), so it is not listed here.
     //
-    // @splicewire/_resources (the generated calendar projection DTO) stays a real dependency,
+    // @splicewire/beam-resources (the generated calendar projection DTO) stays a real dependency,
     // not bundled: the emitted dist/index.d.ts keeps its `import type` from
-    // @splicewire/_resources/types/calendar, and the dependency edge makes the projection
+    // @splicewire/beam-resources/types/calendar, and the dependency edge makes the projection
     // TRAVEL with the package. (Type-only, so it never appears in the JS bundle.)
     external: [
         'react',

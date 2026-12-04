@@ -15,7 +15,7 @@ import {
  * Calendar/CompositionCalendar (component-seams ticket 27). The ONE vocab-aware calendar
  * SATELLITE component — mounted twice (aggregate + single). It binds the source-blind
  * `@schemastud/big-calendar` foundation (storied separately under `BigCalendar/*`, ticket 22)
- * into the composition world: it maps the `@splicewire/_resources` slice-05 projection DTO
+ * into the composition world: it maps the `@splicewire/beam-resources` slice-05 projection DTO
  * into `FoundationCalendarEvent`, resolves the per-mount hue axis (single = Kind, aggregate =
  * provenance/owning-calendar), encodes the write-target `ref`, and injects the vocab renderX
  * chrome (event badge, provenance/status facets, lane headers — storied standalone under

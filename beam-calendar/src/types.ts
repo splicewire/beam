@@ -9,11 +9,11 @@ import type {
     Subscribe,
 } from '@schemastud/big-calendar';
 // The generated calendar projection DTO (slice 05, ADR-0070), sliced off the app's single
-// generated.d.ts and delivered via @splicewire/_resources. This build-time dependency is
+// generated.d.ts and delivered via @splicewire/beam-resources. This build-time dependency is
 // LOAD-BEARING (rehome-ui): the satellite's typing IS the projection — never a local copy —
 // so the PHP source of truth genuinely travels into this package. tsup keeps the `import
 // type` in the shipped dist/index.d.ts.
-import type { CalendarEventData } from '@splicewire/_resources/types/calendar';
+import type { CompositionCalendarEventData as CalendarEventData } from '@splicewire/beam-resources/types/calendar';
 
 export type {
     CalendarEventData,

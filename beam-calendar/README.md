@@ -2,7 +2,7 @@
 
 The **vocab-aware calendar satellite** — ONE `CompositionCalendar` component, **mounted twice**
 (aggregate + single), sitting on the source-blind [`@schemastud/big-calendar`](../../schemastud/big-calendar)
-foundation and the `@splicewire/_resources` calendar projection DTO. It knows
+foundation and the `@splicewire/beam-resources` calendar projection DTO. It knows
 "calendar" / "composition" / "channel" / ADR-0070 exist and spreads the aggregate-vs-single
 difference across the vendor seam — while the foundation stays source-blind. **It never imports
 react-big-calendar** (foundation-only).

@@ -20,7 +20,7 @@ function toggle(set: Set<string>, value: string): Set<string> {
  * The ONE vocab-aware calendar component, mounted twice (PRD §3, the keystone). The two mounts
  * differ ONLY in the injected `client` adapter (aggregate fetch-all-merge / single fixed) + the
  * provenance-driven facets. It sits on the source-blind `@schemastud/big-calendar` foundation,
- * types off the `@splicewire/_resources` projection DTO, and NEVER imports react-big-calendar.
+ * types off the `@splicewire/beam-resources` projection DTO, and NEVER imports react-big-calendar.
  *
  * The host injects transport + feedback + the load-bearing `renderEditPanel` (its Sheet +
  * CellFormPanel, which cannot enter a package) + real-time `subscribe`; the satellite supplies

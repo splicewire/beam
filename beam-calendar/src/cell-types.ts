@@ -5,10 +5,10 @@
 // service interfaces.
 //
 // DTO SOURCE (rehome-ui §profile): the composition-cell read-model travels in from
-// @splicewire/_resources — the projection sliced off the app's single generated.d.ts by the
-// `resources:splicewire` pipeline — NEVER a local copy. tsup keeps the `import type` in the shipped
+// @splicewire/beam-resources — the projection sliced off the app's single generated.d.ts by the
+// `resources:beam` pipeline — NEVER a local copy. tsup keeps the `import type` in the shipped
 // dist so the PHP source of truth genuinely travels into the package.
-import type { CompositionCellData } from '@splicewire/_resources/types/cell';
+import type { CompositionCellData } from '@splicewire/beam-resources/types/cell';
 
 export type { CompositionCellData };
 
