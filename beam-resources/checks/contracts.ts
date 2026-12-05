@@ -60,3 +60,9 @@ export type RequiredConfigContract = ConfigSectionData | ConfigKeyData;
 export type RequiredConfigLayerTier = ConfigSectionData['keys'][number]['layers'][number]['tier'];
 export type RequiredConfigEnvSet = NonNullable<ConfigKeyData['env']>['set'];
 export type RequiredConfigCounts = ConfigSectionData['counts']['envBound'];
+
+// The import-run wire @splicewire/beam-ingest types against (fail-closed-guards 04).
+import type { IngestRunData } from '../types/ingest';
+
+export type RequiredIngestContract = IngestRunData;
+export type RequiredIngestProgress = IngestRunData['status' | 'currentRow' | 'totalRows' | 'finished'];

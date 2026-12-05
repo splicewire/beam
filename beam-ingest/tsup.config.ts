@@ -11,6 +11,6 @@ export default defineConfig({
         'react-dom',
         '@tanstack/react-query',
         '@schemastud/ui',
-        '@splicewire/_resources',
+        '@splicewire/beam-resources',
     ],
 });

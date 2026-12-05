@@ -3,19 +3,18 @@ name: CI
 # Build, typecheck and test the beam workspace on every push to main and every pull request (frame-foundation 47).
 #
 # beam is developed against its sibling checkouts, not against released packages: the root devDependencies, the pnpm
-# overrides and the lock `link:` ../schemastud/<pkg> (schemastud/js) and ../splicewire/_resources. So the runner
-# reproduces that workbench layout under $GITHUB_WORKSPACE, checks each sibling out at its main, builds the ones beam
-# reads as built output, and then installs beam from its own lock:
+# overrides and the lock `link:` ../schemastud/<pkg> (schemastud/js). So the runner reproduces that workbench layout
+# under $GITHUB_WORKSPACE, checks each sibling out at its main, builds the ones beam reads as built output, and then
+# installs beam from its own lock:
 #
 #   beam/                    this repository
 #   schemastud/              schemastud/js (public), built: npm workspaces plus big-calendar (not a workspace)
-#   splicewire/_resources/   splicewire/_resources (PRIVATE; types only, no build)
 #   php/laravel-beam-docs/   splicewire/laravel-beam-docs (public), composer-installed: its vendor/bin/testbench is
 #                            beam-docs' contract producer (BEAM_DOCS_ARTISAN), so contracts:check runs for real (57)
 #
-# Reading the private sibling needs the repository secret SIBLINGS_READ_TOKEN: a fine-grained token with
-# contents:read on splicewire/_resources only. Pull requests from forks do not receive it. No sibling checkout keeps
-# its credentials (persist-credentials: false), so no token stays in Git config while the job runs PR code.
+# No package here reads the private splicewire/_resources any more: every projection a beam package types against
+# ships in the public @splicewire/beam-resources workspace (beam-ingest was the last, fail-closed-guards 04). No
+# sibling checkout keeps its credentials (persist-credentials: false).
 #
 # This tests beam against its siblings' main: a red can come from a sibling's landing. The released versions are
 # checked by tools/js-release/release-package's clean rooms, not here. This workflow publishes nothing and does not
@@ -47,15 +46,6 @@ jobs:
           repository: schemastud/js
           ref: main
           path: schemastud
-          persist-credentials: false
-
-      - name: Check out splicewire/_resources (private sibling, main)
-        uses: actions/checkout@v4
-        with:
-          repository: splicewire/_resources
-          ref: main
-          path: splicewire/_resources
-          token: ${{ secrets.SIBLINGS_READ_TOKEN }}
           persist-credentials: false
 
       - name: Check out splicewire/laravel-beam-docs (sibling, main; beam-docs' contract producer)

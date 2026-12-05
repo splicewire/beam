@@ -1,7 +1,7 @@
 {
     "name": "@splicewire/beam-ingest",
     "version": "0.1.0",
-    "description": "Portable progress for accepted ingest runs, typed from the generated IngestRunData projection.",
+    "description": "Portable progress for accepted ingest runs, typed from the public @splicewire/beam-resources IngestRunData projection.",
     "license": "MIT",
     "type": "module",
     "main": "dist/index.js",
@@ -31,7 +31,7 @@
     },
     "scripts": {
         "build": "tsup",
-        "test": "vitest run",
+        "test": "node --test checks/public-resources.mjs && vitest run",
         "typecheck": "tsc --noEmit",
         "lint:imports": "node scripts/check-imports.mjs",
         "prepublishOnly": "pnpm run build",
@@ -44,18 +44,17 @@
             "catalog": "./messages"
         }
     },
-    "dependencies": {
-        "@splicewire/_resources": "git+https://github.com/splicewire/_resources.git#33be024a9c5386f0a18bd8f928cc092485a12346"
-    },
     "peerDependencies": {
         "@schemastud/messages": "^0.1.0",
         "@schemastud/ui": "*",
+        "@splicewire/beam-resources": "*",
         "@tanstack/react-query": ">=5",
         "react": ">=18"
     },
     "devDependencies": {
         "@schemastud/messages": "github:schemastud/js#47810c9e78aca3eb452f7b34a1eaaed909f4102c&path:/messages",
         "@schemastud/ui": "github:schemastud/js#abef468b39df9b1e81fd9a2081e69f8094c60e4e&path:/ui",
+        "@splicewire/beam-resources": "file:../beam-resources",
         "@tanstack/react-query": "^5.62.0",
         "@testing-library/react": "^16.1.0",
         "@types/node": "^22.20.1",

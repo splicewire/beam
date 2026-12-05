@@ -23,6 +23,7 @@ const FORBIDDEN = [
     { re: /from\s+['"]axios['"]/, why: 'transport lib (the client is injected, not imported)' },
     { re: /from\s+['"]ziggy-js['"]/, why: 'named-route resolution has no place in a portable component' },
     { re: /from\s+['"]@inertiajs\//, why: 'Inertia coupling' },
+    { re: /@splicewire\/_resources|Splicewire[.\\]Tower/, why: 'private host DTO dependency; use the public Beam projection' },
 ];
 
 function* walk(dir) {

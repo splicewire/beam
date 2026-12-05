@@ -1,4 +1,4 @@
-import type { IngestRunData } from '@splicewire/_resources/types/ingest';
+import type { IngestRunData } from '@splicewire/beam-resources/types/ingest';
 
 export type { IngestRunData };
 
