@@ -49,7 +49,7 @@
         "@schemastud/big-calendar": "*",
         "@schemastud/messages": "^0.1.0",
         "@schemastud/ui": "*",
-        "@splicewire/beam-resources": ">=0.5.0",
+        "@splicewire/beam-resources": ">=0.11.0",
         "@tanstack/react-query": ">=5",
         "lucide-react": ">=0.400.0",
         "react": ">=18"
